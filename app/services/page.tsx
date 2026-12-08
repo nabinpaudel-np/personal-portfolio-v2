@@ -13,12 +13,14 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <main className="w-full bg-surface">
+    <main className="w-full bg-primary">
       <ServicesHero />
       <MetricsRibbon />
-      <ServicesShell />
-      <WorkflowDiagram />
-      <EngagementProcess />
+      {/* Models → how it works → contact form, so the intake form closes the page. */}
+      <ServicesShell>
+        <WorkflowDiagram />
+        <EngagementProcess />
+      </ServicesShell>
     </main>
   );
 }

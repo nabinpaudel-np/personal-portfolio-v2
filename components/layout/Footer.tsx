@@ -1,81 +1,77 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@untitledui/icons";
+import { CONTACT_HREF, LIVE_CHANNELS, NAV_LINKS, SITE_TAGLINE } from "@/lib/site";
 import Container from "./Container";
 
-const indexLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/blogs", label: "Content" },
-];
-
-const channels = [
-  { href: "https://www.linkedin.com/in/innabinpaudel/", label: "LinkedIn" },
-  { href: "#", label: "GitHub" },
-  { href: "https://instagram.com/nabin.tech", label: "Instagram" },
-  { href: "#", label: "YouTube" },
-  { href: "#", label: "Email" },
-];
+const linkClass =
+  "text-md text-neutral-300 underline-offset-4 outline-brand hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2";
+const labelClass = "font-mono text-xs text-neutral-500";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container border-t border-border-frame mt-space-2xl">
-      <Container className="py-space-2xl">
-        <div className="border-b border-border-frame pb-space-xl mb-space-xl">
-          <p className="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-space-sm">
-            OPERATING ETHOS
-          </p>
-          <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface max-w-5xl tracking-tight leading-none">
-            I build things. I lead people. I figure shit out.
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-12 pb-space-xl border-b border-border-frame">
-          <div className="md:col-span-4">
-            <span className="font-label-md text-label-md uppercase tracking-widest text-on-surface block mb-space-xs">
-              Nabin Paudel
-            </span>
-            <p className="font-body-md text-body-md text-secondary max-w-sm">
-              Technical Project Manager, Systems Architect, and Builder crafting
-              institutional-grade software solutions.
-            </p>
+    <footer className="bg-neutral-950 text-white">
+      <Container className="pt-16 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 border-t border-white/15 pt-8 sm:grid-cols-3 lg:grid-cols-12">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-5">
+            <Link href="/" aria-label="Nabin Paudel — home" className="font-poster text-[40px] leading-[0.9] outline-brand focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[56px]">
+              NABIN
+              <br />
+              PAUDEL<span className="text-brand-500">.</span>
+            </Link>
+            <p className="mt-5 max-w-sm text-md text-neutral-400">{SITE_TAGLINE}</p>
           </div>
-          <div className="md:col-span-4">
-            <p className="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-space-sm">
-              INDEX
-            </p>
-            <ul className="grid grid-cols-2 gap-y-3 font-label-md text-label-md uppercase">
-              {indexLinks.map((l) => (
+
+          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-7">
+            <p className={labelClass}>Pages</p>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <Link href="/" className={linkClass}>
+                  Home
+                </Link>
+              </li>
+              {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    className="text-on-surface hover:bg-tertiary-fixed transition-none inline-block px-1"
-                    href={l.href}
-                  >
+                  <Link href={l.href} className={linkClass}>
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="md:col-span-4">
-            <p className="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-space-sm">
-              CHANNELS
-            </p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-3 font-label-md text-label-md uppercase">
-              {channels.map((c) => (
+          </nav>
+
+          <div className="lg:col-span-2">
+            <p className={labelClass}>Elsewhere</p>
+            <ul className="mt-4 space-y-2.5">
+              {LIVE_CHANNELS.map((c) => (
                 <li key={c.label}>
-                  <Link
-                    className="text-on-surface underline underline-offset-4 hover:bg-tertiary-fixed hover:text-primary transition-none"
-                    href={c.href}
-                  >
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-1`}>
                     {c.label}
-                  </Link>
+                    <ArrowUpRight className="size-4 text-neutral-500" aria-hidden />
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
+
+          <div className="lg:col-span-2">
+            <p className={labelClass}>Contact</p>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <Link href={CONTACT_HREF} className={`${linkClass} text-white underline decoration-brand-500 decoration-2`}>
+                  Start a project
+                </Link>
+              </li>
+              <li className="text-md text-neutral-400">Kathmandu, Nepal</li>
+              <li className="text-md text-neutral-400">Working globally</li>
+            </ul>
+          </div>
         </div>
-        <div className="pt-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-label-sm text-label-sm uppercase tracking-wider text-secondary">
-          <span>© 2026 Nabin Paudel · Built by Nabin. With a little help from AI.</span>
-          <span>KATHMANDU / REMOTE · SYSTEM V2.4</span>
+
+        <div className="mt-16 flex items-center justify-between gap-4 border-t border-white/15 py-6 font-mono text-xs text-neutral-500 md:mt-20">
+          <p>© {new Date().getFullYear()} Nabin Paudel</p>
+          <a href="#main" className="outline-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2">
+            Back to top ↑
+          </a>
         </div>
       </Container>
     </footer>

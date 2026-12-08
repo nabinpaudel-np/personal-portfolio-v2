@@ -1,45 +1,29 @@
 import Link from "next/link";
-import type { PostMeta } from "@/lib/content";
+import { ArrowRight } from "@untitledui/icons";
 import Container from "@/components/layout/Container";
+import type { PostMeta } from "@/lib/content";
+import ArticleCard from "./ArticleCard";
 
 export default function NextReads({ posts }: { posts: PostMeta[] }) {
   if (posts.length === 0) return null;
   return (
-    <section className="w-full bg-surface border-t border-border-frame">
-      <Container className="py-16">
-        <div className="flex items-center justify-between pb-6 mb-8 border-b border-border-frame">
-          <span className="font-label-md text-label-md uppercase tracking-widest text-primary font-bold">
-            NEXT READS // CONTINUE THE SYSTEM
-          </span>
+    <section className="py-16 md:py-24">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="text-display-md font-bold tracking-display text-primary md:text-display-xl">Keep reading</h2>
           <Link
             href="/blogs"
-            className="font-label-md text-label-md uppercase text-on-surface underline underline-offset-4 hover:bg-tertiary-fixed"
+            className="inline-flex items-center gap-1 text-md font-semibold text-primary underline decoration-neutral-300 underline-offset-4 outline-brand hover:decoration-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            ALL NOTES →
+            All posts
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <ul className="mt-10 border-t border-primary md:mt-14">
           {posts.slice(0, 2).map((p) => (
-            <Link
-              key={p.slug}
-              href={`/blogs/${p.slug}`}
-              className="border border-border-frame bg-surface p-6 lg:p-8 hover:border-primary transition-none block group"
-            >
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-3">
-                {p.category}
-              </span>
-              <h3 className="font-headline-sm text-headline-sm text-on-surface mb-3 tracking-tight group-hover:underline decoration-2 underline-offset-4">
-                {p.title}
-              </h3>
-              <p className="font-body-md text-body-md text-secondary leading-relaxed mb-4">
-                {p.excerpt}
-              </p>
-              <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface">
-                {p.readTime}
-              </span>
-            </Link>
+            <ArticleCard key={p.slug} post={p} />
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

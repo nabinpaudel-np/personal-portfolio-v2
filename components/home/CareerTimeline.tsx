@@ -1,72 +1,41 @@
-import Container from "../layout/Container";
-import Kicker from "../ui/Kicker";
-
-const MILESTONES = [
-  { id: "01 / GENESIS", title: "PM Intern", org: "Webpoint Solutions", body: "Learned sprint realities and client realities from the floor up.", present: false },
-  { id: "02 / EXECUTION", title: "Project Manager", org: "International Client Accounts", body: "Owned deliverables for US startups and enterprise partners.", present: false },
-  { id: "03 / AUTHORITY", title: "PM Leadership", org: "Department Lead", body: "Built standard SOPs, mentored PMs, and structured company delivery.", present: false },
-  { id: "04 / FOUNDER", title: "Co-founder", org: "Trainingpoint", body: "Ran Marketing, Sales, Curriculum, and taught PM to aspiring tech talent.", present: false },
-  { id: "05 / INDEPENDENT", title: "Builder", org: "Sip Society & EdTech", body: "Built physical infrastructure, AI workflows, and content platforms.", present: false },
-  { id: "06 / PRESENT", title: "Today", org: "TPM & Builder", body: "Partnering with global founders to ship clean software and lead teams.", present: true },
-];
+import Container from "@/components/layout/Container";
+import { MILESTONES } from "@/lib/profile";
 
 export default function CareerTimeline() {
   return (
-    <section className="w-full border-b border-border-frame bg-surface-container-low">
-      <Container className="py-space-2xl">
-        <div className="max-w-2xl mb-space-xl">
-          <Kicker className="block mb-space-xs">TRAJECTORY</Kicker>
-          <h2 className="font-headline-lg text-headline-md md:text-headline-lg text-on-surface uppercase tracking-tight">
+    <section className="py-16 md:py-24">
+      <Container>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 className="text-display-lg font-bold tracking-display text-primary md:text-[80px] md:leading-[0.95] lg:col-span-7">
             How I got here.
           </h2>
+          <p className="text-lg text-pretty text-tertiary lg:col-span-5">
+            A career that started with a project management internship and turned into cross-border technical leadership,
+            venture building, and education.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 border border-border-frame bg-surface">
-          {MILESTONES.map((m) => (
-            <div
-              key={m.id}
-              className={`p-6 flex flex-col justify-between ${
-                m.present ? "bg-surface-container-high" : ""
-              } border-border-frame [&:not(:last-child)]:border-b sm:[&:not(:last-child)]:border-b-0 sm:[&:not(:last-child)]:border-r`}
+        <ol className="mt-12 border-t border-primary md:mt-16">
+          {MILESTONES.map((m, i) => (
+            <li
+              key={m.title}
+              aria-current={m.now ? "step" : undefined}
+              className="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-1 border-b border-secondary py-5 md:grid-cols-12 md:gap-x-6 md:py-6"
             >
-              <div>
-                <span
-                  className={`font-label-sm text-label-sm uppercase block mb-2 ${
-                    m.present ? "text-primary font-bold" : "text-secondary"
-                  }`}
-                >
-                  {m.id}
-                </span>
-                <h4 className="font-label-md text-label-md uppercase text-on-surface font-bold mb-1">
-                  {m.title}
-                </h4>
-                <p
-                  className={`font-body-md text-body-md text-sm ${
-                    m.present ? "text-on-surface font-semibold" : "text-secondary"
-                  }`}
-                >
-                  {m.org}
-                </p>
-              </div>
-              <div
-                className={`pt-6 font-label-sm text-label-sm ${
-                  m.present ? "text-primary font-semibold" : "text-secondary"
-                }`}
-              >
-                {m.body}
-              </div>
-            </div>
+              <span className="row-span-3 font-mono text-xs text-quaternary md:col-span-1 md:row-span-1 md:pt-1.5">0{i + 1}</span>
+              <h3 className="flex items-center gap-3 text-xl font-semibold tracking-display text-primary md:col-span-3">
+                {m.title}
+                {m.now && (
+                  <span className="bg-brand-500 px-1.5 py-0.5 font-mono text-[11px] leading-none font-medium text-neutral-950 uppercase">
+                    Now
+                  </span>
+                )}
+              </h3>
+              <p className="text-md text-secondary md:col-span-3 md:pt-1">{m.org}</p>
+              <p className="text-md text-tertiary md:col-span-5 md:pt-1">{m.body}</p>
+            </li>
           ))}
-        </div>
-
-        <div className="mt-8 flex justify-end">
-          <a
-            href="/about"
-            className="font-label-md text-label-md uppercase text-primary underline underline-offset-4 hover:bg-tertiary-fixed transition-none"
-          >
-            Read Full Chronology in About →
-          </a>
-        </div>
+        </ol>
       </Container>
     </section>
   );

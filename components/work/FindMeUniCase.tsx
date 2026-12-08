@@ -1,125 +1,94 @@
-import Container from "../layout/Container";
+import Container from "@/components/layout/Container";
+import { CaseHeader } from "./CaseStudyEntry";
 
 const POINTS = [
-  "Comprehensive University Data Architecture",
-  "Curated Matching Logic & Program Verification",
-  "Community-Driven Advice Engine",
+  "Comprehensive university data architecture",
+  "Curated matching logic & program verification",
+  "Community-driven advice engine",
 ];
 
 const LAYERS = [
   {
-    label: "LAYER 01",
-    title: "Data Harvest",
+    label: "Layer 01",
+    title: "Data harvest",
     body: "Structured global institution records, accreditation checks, fee matrices.",
   },
   {
-    label: "LAYER 02",
-    title: "Matching Matrix",
+    label: "Layer 02",
+    title: "Matching matrix",
     body: "Prerequisite matching algorithm filtering GPA, budget, and test criteria.",
   },
   {
-    label: "LAYER 03",
-    title: "Student Node",
+    label: "Layer 03",
+    title: "Student node",
     body: "Actionable application checklists and peer guidance channels.",
   },
 ];
 
 export default function FindMeUniCase() {
   return (
-    <section className="w-full bg-surface py-space-2xl" id="findme-uni">
+    <section id="findme-uni" className="scroll-mt-20 py-16 md:py-24">
       <Container>
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-2">
-            <span className="font-label-sm text-label-sm bg-primary text-on-primary px-2.5 py-1 uppercase">
-              ENTRY 04
-            </span>
-            <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">
-              PRODUCT & PLATFORM
-            </span>
-          </div>
-          <span className="font-label-sm text-label-sm text-secondary tracking-widest uppercase">
-            GLOBAL EDTECH
-          </span>
-        </div>
+        <CaseHeader
+          index="04"
+          category="Product & platform"
+          scope="Global EdTech"
+          client="Find Me University"
+          role="Co-founder / builder"
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-5 flex flex-col justify-between">
+        <div className="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-10 lg:col-span-5">
             <div>
-              <span className="font-label-md text-label-md uppercase tracking-wider text-secondary block mb-2">
-                Find Me University
-              </span>
-              <h2 className="font-headline-md text-headline-md-mobile md:text-headline-md text-primary tracking-tight mb-space-md">
-                Co-founder / Builder
-              </h2>
-              <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-                An EdTech product engineered to dismantle the high friction and misinformation
-                students face when evaluating overseas education. Led product roadmapping, data
-                schema design for international university catalogues, and student community
-                onboarding.
+              <p className="text-lg text-pretty text-tertiary">
+                An EdTech product engineered to dismantle the high friction and misinformation students face when
+                evaluating overseas education. Led product roadmapping, data schema design for international university
+                catalogues, and student community onboarding.
               </p>
 
-              <div className="space-y-3 font-label-md text-label-md uppercase mb-8">
+              <ul className="mt-8">
                 {POINTS.map((p) => (
-                  <div key={p} className="flex items-center gap-3">
-                    <span className="w-1.5 h-1.5 bg-primary"></span>
-                    <span className="text-on-surface">{p}</span>
-                  </div>
+                  <li key={p} className="flex items-start gap-3 border-t border-secondary py-3.5 text-md text-primary">
+                    <span aria-hidden className="mt-2 size-2 shrink-0 bg-brand-500" />
+                    {p}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="p-4 bg-surface-container">
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-1">
-                PRODUCT STATUS
-              </span>
-              <span className="font-body-md text-body-md text-primary font-semibold">
-                Active Development & Pilot Cohort Evaluation
-              </span>
+            <div className="border-t border-secondary pt-5">
+              <p className="font-mono text-xs text-quaternary">Product status</p>
+              <p className="mt-3 text-lg font-semibold text-primary">Active development & pilot cohort evaluation</p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-surface-container-low p-8">
-            <div className="flex items-center justify-between pb-6 mb-6">
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-                ARCHITECTURAL SCHEMATIC
-              </span>
-              <span className="font-label-sm text-label-sm bg-primary text-on-primary px-2 py-0.5 uppercase">
-                PRODUCT V1.2
-              </span>
+          <div className="lg:col-span-7">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-primary pt-5 font-mono text-xs text-quaternary">
+              <p>How it fits together</p>
+              <p>Product v1.2</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              {LAYERS.map((l) => (
-                <div key={l.label} className="bg-surface p-4">
-                  <span className="font-label-sm text-label-sm text-secondary uppercase block mb-1">
-                    {l.label}
-                  </span>
-                  <div className="font-label-md text-label-md uppercase text-primary font-bold">
-                    {l.title}
-                  </div>
-                  <p className="text-xs text-secondary mt-2">{l.body}</p>
-                </div>
+            <ol className="mt-2 grid grid-cols-1 sm:grid-cols-3">
+              {LAYERS.map((l, i) => (
+                <li
+                  key={l.label}
+                  className={`border-b border-secondary py-6 sm:border-b-0 ${i > 0 ? "sm:border-l sm:pl-5" : ""} ${i < 2 ? "sm:pr-5" : ""}`}
+                >
+                  <p className="font-mono text-xs text-quaternary">{l.label}</p>
+                  <p className="mt-3 text-xl font-semibold tracking-display text-primary">{l.title}</p>
+                  <p className="mt-2 text-md text-tertiary">{l.body}</p>
+                </li>
               ))}
-            </div>
+            </ol>
 
-            <div className="w-full h-48 bg-surface p-6 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 bg-tertiary-fixed"></span>
-                  <span className="font-label-sm text-label-sm text-secondary uppercase">
-                    Interface Preview / Logic Map
-                  </span>
-                </div>
-                <span className="font-label-sm text-label-sm text-secondary uppercase">
-                  DATA: ACCREDITED
-                </span>
+            {/* Pipeline strip: data → matching → student, with the orange step as the output. */}
+            <div aria-hidden className="mt-8 bg-neutral-950 p-6 md:p-8">
+              <div className="grid grid-cols-4 gap-1.5">
+                <div className="h-3 bg-neutral-700" />
+                <div className="col-span-2 h-3 bg-neutral-700" />
+                <div className="h-3 bg-brand-500" />
               </div>
-              <div className="grid grid-cols-4 gap-2">
-                <div className="h-8 bg-surface-container"></div>
-                <div className="h-8 bg-surface-container col-span-2"></div>
-                <div className="h-8 bg-tertiary-fixed/30"></div>
-              </div>
-              <div className="flex items-center justify-between text-xs text-secondary">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-neutral-400">
                 <span>Dynamic program matching</span>
                 <span>Direct student query routing</span>
               </div>

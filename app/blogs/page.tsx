@@ -32,9 +32,9 @@ export default async function BlogPage({
     : allPosts;
 
   return (
-    <main className="w-full bg-surface">
+    <main className="w-full bg-primary">
       <BlogHero />
-      <Container>
+      <Container className="mt-10 md:mt-12">
         <CategoryFilter posts={allPosts} active={cat ?? "all"} />
       </Container>
       <ArticlesGrid posts={posts} />

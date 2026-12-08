@@ -3,131 +3,103 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { ArrowRight, Menu02, XClose } from "@untitledui/icons";
+import { Button } from "@/components/base/buttons/button";
+import { CONTACT_HREF, NAV_LINKS } from "@/lib/site";
+import { cx } from "@/utils/cx";
 import Container from "./Container";
-
-const navLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/services", label: "Services" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/blogs", label: "Content" },
-];
 
 export default function Header() {
   const pathname = usePathname() ?? "";
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  useEffect(() => setIsOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [isOpen]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-surface/95 border-b border-border-frame">
-      <Container>
-        <div className="h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+    <>
+      <header className="sticky top-0 z-50 bg-primary">
+        <Container>
+          <div className="flex h-16 items-center justify-between gap-6">
             <Link
               href="/"
-              className="font-label-md text-label-md tracking-widest uppercase text-on-surface hover:text-secondary transition-colors"
+              aria-label="Nabin Paudel — home"
+              className="font-poster text-lg text-primary outline-brand focus-visible:outline-2 focus-visible:outline-offset-4"
             >
-              NABIN.
+              NABIN<span className="text-brand-500">.</span>
             </Link>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(link.href));
-              return (
+
+            <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`font-label-md text-label-md uppercase tracking-wider transition-colors ${
-                    isActive
-                      ? "text-on-surface font-semibold underline decoration-2 underline-offset-8"
-                      : "text-on-surface-variant hover:text-on-surface"
-                  }`}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={cx(
+                    "text-sm font-medium text-primary underline-offset-[6px] outline-brand focus-visible:outline-2 focus-visible:outline-offset-4",
+                    isActive(link.href) ? "underline decoration-brand-500 decoration-2" : "hover:underline",
+                  )}
                 >
                   {link.label}
                 </Link>
-              );
-            })}
-          </nav>
-          <div className="flex items-center gap-4 lg:gap-6">
-            <Link
-              href="/services#inquiry-station"
-              className="hidden md:inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md uppercase px-5 py-2.5 border border-primary hover:bg-tertiary-fixed hover:text-primary hover:border-primary transition-none"
-            >
-              Let&apos;s Talk
-            </Link>
-            <button
-              type="button"
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              onClick={() => setIsOpen((v) => !v)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 border border-border-frame bg-surface-container-low text-on-surface"
-            >
-              <span className="material-symbols-outlined text-[24px]">
-                {isOpen ? "close" : "menu"}
-              </span>
-            </button>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <Button href={CONTACT_HREF} size="sm" color="primary" iconTrailing={ArrowRight} className="hidden md:inline-flex">
+                Let&apos;s talk
+              </Button>
+              <Button
+                size="sm"
+                color="tertiary"
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+                iconLeading={isOpen ? XClose : Menu02}
+                onPress={() => setIsOpen((v) => !v)}
+                className="md:hidden"
+              />
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </header>
 
       {isOpen && (
-        <div
-          className="md:hidden fixed inset-0 top-20 z-40 bg-surface border-t border-border-frame overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-        >
-          <Container>
-            <div className="flex items-center justify-between py-4 border-b border-border-frame">
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-                NAV · INDEX
-              </span>
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-                {navLinks.length} SECTIONS
-              </span>
-            </div>
-            <nav className="flex flex-col">
-              {navLinks.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href !== "/" && pathname.startsWith(link.href));
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between py-5 border-b border-border-frame font-headline-sm text-headline-sm uppercase tracking-tight ${
-                      isActive ? "text-primary" : "text-on-surface"
-                    }`}
-                  >
-                    <span>{link.label}</span>
-                    <span className="material-symbols-outlined text-[20px] text-secondary">
-                      arrow_forward
-                    </span>
-                  </Link>
-                );
-              })}
+        <div id="mobile-menu" className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-primary md:hidden">
+          <Container className="flex flex-col py-4">
+            <nav aria-label="Mobile" className="flex flex-col border-t border-primary">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className="flex items-center justify-between border-b border-secondary py-5 text-display-xs font-bold tracking-display text-primary"
+                >
+                  <span className={cx(isActive(link.href) && "underline decoration-brand-500 decoration-2 underline-offset-8")}>
+                    {link.label}
+                  </span>
+                  <ArrowRight className="size-5" aria-hidden />
+                </Link>
+              ))}
             </nav>
-            <Link
-              href="/services#inquiry-station"
-              onClick={() => setIsOpen(false)}
-              className="mt-6 mb-8 inline-flex w-full items-center justify-center bg-primary text-on-primary font-label-md text-label-md uppercase px-5 py-4 border border-primary"
-            >
-              Let&apos;s Talk
-            </Link>
+            <Button href={CONTACT_HREF} size="xl" color="primary" iconTrailing={ArrowRight} className="mt-8 w-full">
+              Let&apos;s talk
+            </Button>
           </Container>
         </div>
       )}
-    </header>
+    </>
   );
 }

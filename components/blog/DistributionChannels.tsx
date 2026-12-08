@@ -1,100 +1,84 @@
-import Container from "../layout/Container";
+import { ArrowUpRight } from "@untitledui/icons";
+import Container from "@/components/layout/Container";
+import { CHANNELS as SITE_CHANNELS } from "@/lib/site";
 
-const CHANNELS = [
+const ALL_CHANNELS = [
   {
-    name: "LINKEDIN",
-    icon: "work",
-    iconColor: "text-cobalt-alt",
-    freq: "DAILY TRANSMISSIONS",
-    title: "Daily Technical Execution & Hot Takes",
-    body: "Daily technical execution breakdown, PM frameworks, client management tactics, and hot takes on agency dynamics and sprint metrics.",
-    audience: "AUDIENCE: 4.8K+ TECH BUILDERS & OPERATORS",
-    cta: "FOLLOW ON LINKEDIN",
-    href: "https://linkedin.com",
+    name: "LinkedIn",
+    freq: "Daily",
+    title: "Daily technical execution and hot takes",
+    body: "Daily technical execution breakdowns, PM frameworks, client management tactics, and hot takes on agency dynamics and sprint metrics.",
+    audience: "4.8K+ tech builders and operators",
+    cta: "Follow on LinkedIn",
   },
   {
-    name: "YOUTUBE / SHORTS",
-    icon: "smart_display",
-    iconColor: "text-error",
-    freq: "WEEKLY DRILLS",
-    title: "Practical Teardowns & Career Coaching",
+    name: "YouTube",
+    freq: "Weekly",
+    title: "Practical teardowns and career coaching",
     body: "Practical teardowns of project architecture, battle-tested Notion setups, system diagrams, and candid student career coaching sessions.",
-    audience: "CONTENT: ARCHITECTURE SCREENCASTS & INTERVIEWS",
-    cta: "WATCH ON YOUTUBE",
-    href: "https://youtube.com",
+    audience: "Architecture screencasts and interviews",
+    cta: "Watch on YouTube",
   },
   {
-    name: "INSTAGRAM",
-    icon: "photo_camera",
-    iconColor: "text-on-surface",
-    freq: "RAW & DISPATCH",
-    title: "Builder Notes & Valley Cycling",
-    body: "Behind the scenes at Sip Society coworking space, high-altitude cycling routes around the Kathmandu valley, and day-in-the-life building drills.",
-    audience: "FOCUS: SIP SOCIETY OPS + ENDURANCE SPORT",
-    cta: "DISPATCHES ON INSTA",
-    href: "https://instagram.com",
+    name: "Instagram",
+    freq: "Ongoing",
+    title: "Builder notes and valley cycling",
+    body: "Behind the scenes at Sip Society coworking space, high-altitude cycling routes around the Kathmandu valley, and day-in-the-life building.",
+    audience: "Sip Society ops and endurance sport",
+    cta: "Follow on Instagram",
   },
 ];
 
+/** Real URLs come from lib/site; a channel without one isn't shown (no dead links). */
+const CHANNELS = ALL_CHANNELS.flatMap((c) => {
+  const href = SITE_CHANNELS.find((s) => s.label === c.name)?.href;
+  return href ? [{ ...c, href }] : [];
+});
+
 export default function DistributionChannels() {
   return (
-    <section className="w-full border-b border-border-frame bg-surface-container-low">
-      <Container className="py-16 lg:py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-12 border-b border-border-frame">
-          <div>
-            <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-1">
-              DISTRIBUTION CHANNELS
-            </span>
-            <h2 className="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface uppercase tracking-tight">
-              Where Else You Can Find Me
+    <section className="bg-neutral-950 text-white">
+      <Container className="py-16 md:py-24">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="mb-5 font-mono text-xs text-neutral-500">Elsewhere</p>
+            <h2 className="text-display-md font-bold tracking-display text-balance md:text-display-xl">
+              Where else you can find me
             </h2>
           </div>
-          <p className="font-body-md text-body-md text-secondary max-w-md">
-            Continuous dispatches across systems architecture, weekly video tutorials, and
-            behind-the-scenes operational building.
+          <p className="text-lg text-pretty text-neutral-400 lg:col-span-5">
+            Daily posts, weekly videos, and behind-the-scenes building.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-border-frame bg-surface">
+        <ul className={`mt-12 grid border-t border-white/20 md:mt-16 ${CHANNELS.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {CHANNELS.map((c, i) => (
-            <div
+            <li
               key={c.name}
-              className={`p-8 lg:p-10 flex flex-col justify-between ${
-                i < CHANNELS.length - 1
-                  ? "border-b md:border-b-0 md:border-r border-border-frame"
-                  : ""
-              }`}
+              className="flex flex-col border-white/15 py-8 not-first:border-t md:pr-6 md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-6"
             >
-              <div>
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-border-frame">
-                  <span className="font-label-md text-label-md uppercase tracking-wider font-bold text-on-surface flex items-center gap-2">
-                    <span className={`material-symbols-outlined text-[20px] ${c.iconColor}`}>
-                      {c.icon}
-                    </span>
-                    {c.name}
-                  </span>
-                  <span className="font-label-sm text-label-sm text-secondary uppercase">{c.freq}</span>
-                </div>
-                <h3 className="font-headline-sm text-headline-sm text-on-surface mb-3">{c.title}</h3>
-                <p className="font-body-md text-body-md text-secondary leading-relaxed mb-8">{c.body}</p>
+              <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-neutral-500">
+                <span>0{i + 1}</span>
+                <span>{c.freq}</span>
               </div>
-              <div>
-                <div className="p-4 bg-surface-container-low border border-border-frame font-label-sm text-label-sm uppercase text-secondary mb-6">
-                  {c.audience}
-                </div>
+              <h3 className="mt-6 text-display-xs font-bold tracking-display">{c.name}</h3>
+              <p className="mt-2 text-lg text-white">{c.title}</p>
+              <p className="mt-3 text-md text-neutral-400">{c.body}</p>
+              <p className="mt-4 text-sm text-neutral-500">{c.audience}</p>
+              <div className="mt-auto pt-8">
                 <a
                   href={c.href}
-                  rel="noopener noreferrer"
                   target="_blank"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-on-primary font-label-md text-label-md uppercase hover:bg-tertiary-fixed hover:text-primary transition-none"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-md font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4 outline-brand hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  <span>{c.cta}</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
+                  {c.cta}
+                  <ArrowUpRight aria-hidden className="size-4 text-neutral-400" />
                 </a>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

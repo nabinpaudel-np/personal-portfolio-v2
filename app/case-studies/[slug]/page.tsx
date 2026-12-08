@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import { ArrowLeft } from "@untitledui/icons";
+import { Button } from "@/components/base/buttons/button";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/content";
-import { mdxComponents } from "@/components/mdx";
+import { mdxComponents, mdxOptions } from "@/components/mdx";
 import Container from "@/components/layout/Container";
-import Kicker from "@/components/ui/Kicker";
 
 export async function generateStaticParams() {
   return getAllCaseStudies().map((s) => ({ slug: s.slug }));
@@ -38,51 +39,59 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!study) notFound();
   const m = study.meta;
 
+  const facts = [
+    { dt: "Client", dd: m.client },
+    { dt: "Role", dd: m.role },
+    { dt: "Scope", dd: m.scope },
+    ...(m.tags.length > 0 ? [{ dt: "Focus", dd: m.tags.join(" · ") }] : []),
+  ];
+
   return (
-    <main className="w-full bg-surface">
-      <section className="w-full border-b border-border-frame bg-surface">
-        <Container className="py-space-2xl">
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-2 font-label-md text-label-md uppercase tracking-wider text-on-surface hover:bg-tertiary-fixed px-1.5 py-0.5 transition-none w-fit mb-6"
-          >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
-            <span>Back to all Case Studies</span>
-          </Link>
-          <Kicker className="block mb-space-sm">
+    <main className="w-full bg-primary">
+      <section className="pt-10 pb-12 md:pt-16 md:pb-16">
+        <Container>
+          <Button href="/case-studies" size="md" color="link-gray" iconLeading={<ArrowLeft data-icon />}>
+            All case studies
+          </Button>
+          <p className="mt-10 font-mono text-xs text-quaternary">
             {m.year} · {m.status}
-          </Kicker>
-          <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight leading-none mb-space-md max-w-5xl">
+          </p>
+          <h1 className="mt-5 max-w-5xl text-[40px] leading-[1.02] font-bold tracking-display text-balance text-primary sm:text-[56px] xl:text-[64px]">
             {m.title}
           </h1>
-          <p className="font-body-lg text-body-lg text-secondary max-w-3xl mb-space-lg">
-            <strong className="text-primary">OBSTACLE:</strong> {m.obstacle}
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-border-frame pt-space-md font-label-md text-label-md uppercase">
+
+          <dl className="mt-10 grid grid-cols-1 gap-x-6 gap-y-6 border-t border-primary pt-5 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+            {facts.map((f) => (
+              <div key={f.dt}>
+                <dt className="font-mono text-xs text-quaternary">{f.dt}</dt>
+                <dd className="mt-2 text-md text-primary">{f.dd}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-12 grid gap-x-6 gap-y-8 border-t border-secondary pt-8 md:mt-16 md:grid-cols-2">
             <div>
-              <span className="block text-secondary text-label-sm tracking-widest">CLIENT</span>
-              <span className="font-bold text-on-surface">{m.client}</span>
+              <h2 className="text-sm font-semibold text-primary">The obstacle</h2>
+              <p className="mt-3 text-xl text-pretty text-secondary">{m.obstacle}</p>
             </div>
-            <div>
-              <span className="block text-secondary text-label-sm tracking-widest">ROLE</span>
-              <span className="font-bold text-on-surface">{m.role}</span>
-            </div>
-            <div>
-              <span className="block text-secondary text-label-sm tracking-widest">SCOPE</span>
-              <span className="font-bold text-on-surface">{m.scope}</span>
-            </div>
-            <div>
-              <span className="block text-secondary text-label-sm tracking-widest">TAGS</span>
-              <span className="font-bold text-on-surface">{m.tags.join(" · ")}</span>
+            <div className="md:border-l md:border-secondary md:pl-6">
+              <h2 className="text-sm font-semibold text-primary">The resolution</h2>
+              <p className="mt-3 text-xl text-pretty text-secondary">{m.resolution}</p>
             </div>
           </div>
+
+          {m.coverImage && (
+            <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-3xl bg-neutral-100 md:mt-16">
+              <Image src={m.coverImage} alt="" fill priority sizes="(min-width: 1280px) 1216px, 100vw" className="object-cover" />
+            </div>
+          )}
         </Container>
       </section>
 
-      <section className="w-full bg-surface">
-        <Container className="py-space-2xl">
-          <div className="prose-mdx max-w-none">
-            <MDXRemote source={study.content} components={mdxComponents} />
+      <section className="pb-16 md:pb-24">
+        <Container className="lg:grid lg:grid-cols-12 lg:gap-x-6">
+          <div className="prose max-w-3xl min-w-0 md:prose-lg lg:col-span-7 lg:col-start-4">
+            <MDXRemote source={study.content} components={mdxComponents} options={mdxOptions} />
           </div>
         </Container>
       </section>

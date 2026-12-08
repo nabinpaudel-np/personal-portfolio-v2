@@ -1,15 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import EngagementModels from "./EngagementModels";
+import { useState, type ReactNode } from "react";
 import ContactForm from "./ContactForm";
+import EngagementModels from "./EngagementModels";
 
-export default function ServicesShell() {
+/**
+ * Shares the selected track between the engagement models and the contact form.
+ * Sections passed as children render between the two, so the form closes the page.
+ */
+export default function ServicesShell({ children }: { children?: ReactNode }) {
   const [intent, setIntent] = useState("");
 
   return (
     <>
       <EngagementModels onTrackSelect={(v) => setIntent(v)} />
+      {children}
       <ContactForm initialIntent={intent} />
     </>
   );

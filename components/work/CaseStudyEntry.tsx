@@ -1,12 +1,39 @@
-import Container from "../layout/Container";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
+import Container from "@/components/layout/Container";
+
+/** Shared case opener: mono index row under a rule → company name → role. */
+export function CaseHeader({
+  index,
+  category,
+  scope,
+  client,
+  role,
+}: {
+  index: string;
+  category: string;
+  scope: string;
+  client: string;
+  role: string;
+}) {
+  return (
+    <header className="border-t border-primary pt-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 font-mono text-xs text-quaternary">
+        <span>
+          {index} — {category}
+        </span>
+        <span>{scope}</span>
+      </div>
+      <h2 className="mt-8 text-display-md font-bold tracking-display text-balance text-primary md:text-display-xl">{client}</h2>
+      <p className="mt-3 text-lg font-medium text-pretty text-brand-secondary md:text-xl">{role}</p>
+    </header>
+  );
+}
 
 export default function CaseStudyEntry({
   id,
-  entry,
+  index,
   category,
   scope,
-  bg = "surface",
   client,
   role,
   summary,
@@ -16,10 +43,9 @@ export default function CaseStudyEntry({
   children,
 }: {
   id: string;
-  entry: string;
+  index: string;
   category: string;
   scope: string;
-  bg?: "surface" | "surface-low" | "surface-container";
   client: string;
   role: string;
   summary: string;
@@ -28,92 +54,65 @@ export default function CaseStudyEntry({
   metrics?: { value: string; label: string; sub?: string }[];
   children?: ReactNode;
 }) {
-  const bgClass =
-    bg === "surface-low"
-      ? "bg-surface-container-low"
-      : bg === "surface-container"
-        ? "bg-surface-container"
-        : "bg-surface";
-
   return (
-    <section className={`w-full ${bgClass} py-space-2xl`} id={id}>
+    <section id={id} className="scroll-mt-20 py-16 md:py-24">
       <Container>
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-2">
-            <span className="font-label-sm text-label-sm bg-primary text-on-primary px-2.5 py-1 uppercase">
-              {entry}
-            </span>
-            <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">
-              {category}
-            </span>
-          </div>
-          <span className="font-label-sm text-label-sm text-secondary tracking-widest uppercase">
-            {scope}
-          </span>
-        </div>
+        <CaseHeader index={index} category={category} scope={scope} client={client} role={role} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <span className="font-label-md text-label-md uppercase tracking-wider text-secondary block mb-2">
-                {client}
-              </span>
-              <h2 className="font-headline-md text-headline-md-mobile md:text-headline-md text-primary tracking-tight mb-space-md">
-                {role}
-              </h2>
-              <p className="font-body-md text-body-md text-on-surface-variant mb-6">{summary}</p>
-              {mandate && (
-                <div className="p-4 bg-surface-container mb-8">
-                  <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-1">
-                    OPERATING MANDATE
-                  </span>
-                  <p className="font-body-md text-body-md text-primary font-medium">{mandate}</p>
-                </div>
-              )}
-            </div>
+        <div className="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-10 lg:col-span-5">
+            <p className="text-lg text-pretty text-tertiary">{summary}</p>
+
+            {mandate && (
+              <div className="border-t border-secondary pt-5">
+                <p className="font-mono text-xs text-quaternary">Operating mandate</p>
+                <p className="mt-3 text-lg text-primary">{mandate}</p>
+              </div>
+            )}
 
             {trajectory && (
-              <div className="bg-surface p-6">
-                <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest block mb-4">
-                  Progression Timeline
-                </span>
-                <div className="space-y-4 font-label-md text-label-md uppercase">
+              <div>
+                <p className="font-mono text-xs text-quaternary">Progression</p>
+                <ol className="mt-4 border-t border-primary">
                   {trajectory.map((t) => (
-                    <div key={t.phase} className="flex items-center justify-between pb-2">
-                      <span className="text-secondary">{t.phase}</span>
+                    <li
+                      key={t.phase}
+                      className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-secondary py-3.5"
+                    >
+                      <span className="font-mono text-xs text-quaternary">{t.phase}</span>
                       <span
                         className={
                           t.highlight
-                            ? "bg-tertiary-fixed text-primary px-1.5 py-0.5"
-                            : "text-on-surface"
+                            ? "inline-flex items-center gap-2 text-md font-semibold text-primary"
+                            : "text-md text-secondary"
                         }
                       >
+                        {t.highlight && <span aria-hidden className="size-2 shrink-0 bg-brand-500" />}
                         {t.label}
                       </span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
             )}
           </div>
 
-          <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="flex flex-col gap-10 lg:col-span-7">
             {metrics && (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-surface p-6">
-                {metrics.map((m) => (
-                  <div key={m.label}>
-                    <span className="font-headline-md text-headline-md font-bold text-primary block leading-none">
-                      {m.value}
-                    </span>
-                    <span className="font-label-sm text-label-sm text-secondary uppercase tracking-wider mt-2 block">
-                      {m.label}
-                    </span>
-                    {m.sub && (
-                      <span className="text-xs text-secondary mt-1 block">{m.sub}</span>
-                    )}
+              <dl className="grid grid-cols-2 border-t border-primary sm:grid-cols-4">
+                {metrics.map((m, i) => (
+                  <div
+                    key={m.label}
+                    className={`flex flex-col gap-4 pt-5 pr-3 ${i % 2 === 1 ? "border-l border-secondary pl-4" : ""} ${i === 2 ? "sm:border-l sm:border-secondary sm:pl-4" : ""} ${i > 1 ? "mt-6 sm:mt-0" : ""}`}
+                  >
+                    <dd className="font-poster text-[40px] leading-none text-primary md:text-[52px]">{m.value}</dd>
+                    <dt className="text-sm">
+                      <span className="block font-semibold text-primary">{m.label}</span>
+                      {m.sub && <span className="mt-0.5 block text-quaternary">{m.sub}</span>}
+                    </dt>
                   </div>
                 ))}
-              </div>
+              </dl>
             )}
             {children}
           </div>

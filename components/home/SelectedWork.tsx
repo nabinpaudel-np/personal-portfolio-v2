@@ -1,117 +1,104 @@
-import Container from "../layout/Container";
-import SectionHeader from "../ui/SectionHeader";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "@untitledui/icons";
+import { Button } from "@/components/base/buttons/button";
+import Container from "@/components/layout/Container";
 
 const PROJECTS = [
   {
-    cat: "ENTERPRISE SOFTWARE DELIVERY",
+    cat: "Enterprise software delivery",
     title: "Webpoint Solutions",
-    sub: "From PM Intern to Leading Software Delivery across US, Ukraine, and Nepal.",
-    meta: [
-      { label: "ROLE:", value: "PM Leadership" },
-      { label: "FOOTPRINT:", value: "USA · UA · NP" },
-      { label: "SCOPE:", value: "Distributed Eng · QA" },
-    ],
+    years: "Software · USA / UA / NP",
     obstacle:
-      "Complex, multi-time-zone technical deliverables facing communication drift and irregular delivery cadences across distributed squads.",
+      "Multi-time-zone deliverables suffering from communication drift and irregular release cadence across distributed squads.",
     resolution:
-      "Built standardized Agile sprint ceremonies, streamlined pre-sales scoping SOPs, and stabilized code releases with zero client churn.",
-    tag: "#ENTERPRISE #DELIVERY",
+      "Standardised Agile ceremonies, streamlined pre-sales scoping SOPs, and stabilised releases — with zero client churn.",
+    href: "/case-studies/webpoint-solutions",
   },
   {
-    cat: "EDTECH VENTURE BUILDING",
+    cat: "EdTech venture building",
     title: "Trainingpoint",
-    sub: "Co-founding, scaling, and operating an education business from zero.",
-    meta: [
-      { label: "ROLE:", value: "Co-founder & Operator" },
-      { label: "FUNCTIONS:", value: "Mktg · Ops · Academic" },
-      { label: "STUDENTS:", value: "Multi-Cohort Trained" },
-    ],
+    years: "Education · Co-founder",
     obstacle:
-      "Traditional university IT education left students stranded with no practical understanding of sprint cycles, Git workflows, or PM systems.",
+      "University IT education left students with no practical grasp of sprint cycles, Git workflows, or PM systems.",
     resolution:
-      "Co-founded and scaled an institution offering industry-grade bootcamps, training multiple cohorts, and building direct hiring pipelines into tech companies.",
-    tag: "#VENTURE #EDTECH #OPERATIONS",
+      "Built an institution running industry-grade bootcamps across multiple cohorts, with direct hiring pipelines into tech companies.",
+    href: "/work",
   },
   {
-    cat: "PHYSICAL SPACES & HOSPITALITY",
+    cat: "Physical spaces & hospitality",
     title: "Sip Society",
-    sub: "Designing and launching a modern coworking café hub in Nepal.",
-    meta: [
-      { label: "ROLE:", value: "Founder / Builder" },
-      { label: "NATURE:", value: "Brick & Mortar + Culture" },
-      { label: "STATUS:", value: "Operational & Scaling" },
-    ],
+    years: "Hospitality · Founder",
     obstacle:
-      "Local remote workers and creators lacked high-reliability infrastructure: zero power drops, fast fiber, ergonomic seating, and high-standard coffee.",
+      "Remote workers and creators lacked reliable infrastructure: zero power drops, fast fibre, ergonomic seating, good coffee.",
     resolution:
-      "Turned raw physical real estate into a premier community workstation hub with robust operations, inventory management, and cultural programming.",
-    tag: "#ENTREPRENEURSHIP #HOSPITALITY",
+      "Turned raw real estate into a community workspace with robust operations, inventory management, and cultural programming.",
+    href: "/work",
   },
 ];
 
 export default function SelectedWork() {
   return (
-    <section className="w-full border-b border-border-frame">
-      <Container className="py-space-2xl">
-        <SectionHeader
-          kicker="CASE FILES"
-          title="I've done this before."
-          cta={{ href: "/case-studies", label: "View All Case Studies" }}
-        />
+    <section className="py-16 md:py-24">
+      <Container>
+        <div className="text-center">
+          <h2 className="font-poster text-[calc((100vw-2rem)/8)] leading-[0.9] text-primary md:text-[calc((100vw-4rem)/14)] xl:text-[86px]">SELECTED WORK</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-pretty text-tertiary">
+            Software delivery, an education business, and a physical space — three very different problems, one way of
+            working.
+          </p>
+        </div>
 
-        <div className="space-y-8">
-          {PROJECTS.map((p) => (
-            <article
-              key={p.title}
-              className="border border-border-frame bg-surface p-8 lg:p-10 hover:border-primary transition-none"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-4">
-                  <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-2">
-                    {p.cat}
-                  </span>
-                  <h3 className="font-headline-md text-headline-md text-on-surface uppercase tracking-tight mb-2">
-                    {p.title}
-                  </h3>
-                  <p className="font-body-md text-body-md text-secondary mb-6">{p.sub}</p>
-                  <div className="space-y-2 border-t border-border-frame pt-4 font-label-sm text-label-sm uppercase">
-                    {p.meta.map((m) => (
-                      <div key={m.label} className="flex justify-between">
-                        <span className="text-secondary">{m.label}</span>
-                        <span className="font-semibold text-on-surface">{m.value}</span>
-                      </div>
-                    ))}
+        <ol className="mt-12 border-t border-primary md:mt-16">
+          {PROJECTS.map((p, i) => (
+            <li key={p.title} className="group relative border-b border-secondary">
+              <div className="grid gap-6 py-8 md:py-10 lg:grid-cols-12 lg:gap-10">
+                <div className="flex items-start justify-between gap-4 lg:col-span-5 lg:block">
+                  <div>
+                    <p className="font-mono text-xs text-quaternary">
+                      0{i + 1} — {p.cat}
+                    </p>
+                    <h3 className="mt-3 text-display-sm font-bold tracking-display text-primary md:text-display-lg">
+                      <Link
+                        href={p.href}
+                        className="decoration-brand-500 decoration-[3px] underline-offset-[6px] outline-brand group-hover:underline after:absolute after:inset-0 focus-visible:outline-2"
+                      >
+                        {p.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm text-tertiary">{p.years}</p>
                   </div>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-7 shrink-0 text-fg-quaternary transition duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-fg-brand-primary lg:hidden"
+                  />
                 </div>
 
-                <div className="lg:col-span-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-border-frame pt-6 lg:pt-0 lg:pl-8 h-full">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                      <span className="font-label-sm text-label-sm uppercase text-secondary block mb-1">
-                        THE OBSTACLE
-                      </span>
-                      <p className="font-body-md text-body-md text-on-surface">{p.obstacle}</p>
-                    </div>
-                    <div>
-                      <span className="font-label-sm text-label-sm uppercase text-secondary block mb-1">
-                        THE RESOLUTION
-                      </span>
-                      <p className="font-body-md text-body-md text-on-surface">{p.resolution}</p>
-                    </div>
+                <dl className="grid gap-6 sm:grid-cols-2 lg:col-span-6">
+                  <div>
+                    <dt className="text-sm font-semibold text-primary">The problem</dt>
+                    <dd className="mt-2 text-md text-tertiary">{p.obstacle}</dd>
                   </div>
-                  <div className="flex items-center justify-between pt-4 border-t border-border-frame">
-                    <span className="font-label-sm text-label-sm uppercase text-secondary">TAG: {p.tag}</span>
-                    <a
-                      href="/case-studies"
-                      className="font-label-md text-label-md uppercase text-primary font-bold hover:bg-tertiary-fixed px-1 transition-none"
-                    >
-                      Read Case Study →
-                    </a>
+                  <div>
+                    <dt className="text-sm font-semibold text-primary">What I did</dt>
+                    <dd className="mt-2 text-md text-tertiary">{p.resolution}</dd>
                   </div>
+                </dl>
+
+                <div className="hidden justify-end lg:col-span-1 lg:flex">
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-8 text-fg-quaternary transition duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-fg-brand-primary"
+                  />
                 </div>
               </div>
-            </article>
+            </li>
           ))}
+        </ol>
+
+        <div className="mt-10 flex justify-center">
+          <Button href="/case-studies" size="lg" color="secondary" iconTrailing={<ArrowRight data-icon />}>
+            All case studies
+          </Button>
         </div>
       </Container>
     </section>

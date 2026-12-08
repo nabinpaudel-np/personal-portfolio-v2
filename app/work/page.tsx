@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="w-full bg-surface">
+    <main className="w-full bg-primary">
       <WorkHero />
       <WebpointCase />
       <TrainingpointCase />

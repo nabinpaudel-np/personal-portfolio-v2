@@ -1,9 +1,16 @@
 "use client";
 
-import { useState, useRef } from "react";
-import Container from "../layout/Container";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Check } from "@untitledui/icons";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { TextArea } from "@/components/base/textarea/textarea";
+import Container from "@/components/layout/Container";
+import SectionHeader from "@/components/ui/SectionHeader";
+import { LIVE_CHANNELS } from "@/lib/site";
+import { cx } from "@/utils/cx";
 
-const CHIPS = [
+const INTENTS = [
   "I need a Project Manager",
   "Help leading my existing team",
   "I want a project built",
@@ -12,22 +19,19 @@ const CHIPS = [
   "I want to discuss a role",
 ];
 
-export default function ContactForm({
-  initialIntent = "",
-}: {
-  initialIntent?: string;
-}) {
-  const [selected, setSelected] = useState<string[]>(
-    initialIntent ? [initialIntent] : []
-  );
+export default function ContactForm({ initialIntent = "" }: { initialIntent?: string }) {
+  const [selected, setSelected] = useState<string[]>(initialIntent ? [initialIntent] : []);
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  // A track button above can pick an intent after mount; merge it in.
+  useEffect(() => {
+    if (initialIntent) setSelected((prev) => (prev.includes(initialIntent) ? prev : [...prev, initialIntent]));
+  }, [initialIntent]);
+
   const toggle = (intent: string) => {
-    setSelected((prev) =>
-      prev.includes(intent) ? prev.filter((i) => i !== intent) : [...prev, intent]
-    );
+    setSelected((prev) => (prev.includes(intent) ? prev.filter((i) => i !== intent) : [...prev, intent]));
   };
 
   const onSubmit = (e: React.FormEvent) => {
@@ -42,185 +46,119 @@ export default function ContactForm({
   };
 
   return (
-    <section className="w-full bg-surface-container-high py-space-2xl scroll-mt-24" id="inquiry-station">
+    <section className="scroll-mt-24 py-16 md:py-24" id="inquiry-station">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 mb-space-sm">
-                <span className="w-2.5 h-2.5 bg-primary"></span>
-                <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-                  03 — CONTACT & TRIAGE
-                </span>
-              </div>
-              <h2 className="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-on-surface tracking-tight uppercase leading-none mb-space-md">
-                Don't write me a perfect brief.
-              </h2>
-              <p className="font-body-lg text-body-lg text-secondary leading-relaxed mb-space-lg">
-                Tell me what's broken, what you're trying to build, or where you're stuck. We'll
-                figure out the rest together.
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-10 lg:col-span-5">
+            <SectionHeader
+              eyebrow="Contact & triage"
+              title="Don't write me a perfect brief."
+              description="Tell me what's broken, what you're trying to build, or where you're stuck. We'll figure out the rest together."
+            />
+
+            <div className="border-t border-secondary pt-5">
+              <h3 className="font-mono text-xs text-quaternary">What happens next</h3>
+              <p className="mt-3 text-md text-tertiary">
+                Submissions are reviewed directly by Nabin Paudel. Response window is typically within 24 hours Monday
+                through Friday.
               </p>
-              <div className="bg-surface p-6 mb-space-lg">
-                <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-2">
-                  TYPICAL INTAKE DISPATCH
-                </span>
-                <p className="font-body-md text-body-md text-on-surface leading-normal">
-                  Submissions are reviewed directly by Nabin Paudel. Response window is typically
-                  within 24 hours Monday through Friday.
-                </p>
-              </div>
             </div>
 
-            <div className="pt-space-md bg-surface-container p-6">
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary block mb-2">
-                CHANNELS & DIRECT PRESENCE
-              </span>
-              <div className="flex flex-wrap gap-4 font-label-md text-label-md uppercase">
-                <a
-                  href="https://linkedin.com"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="text-on-surface underline underline-offset-4 hover:bg-tertiary-fixed hover:text-primary transition-none px-1"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://github.com"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                  className="text-on-surface underline underline-offset-4 hover:bg-tertiary-fixed hover:text-primary transition-none px-1"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="mailto:nabin@example.com"
-                  className="text-on-surface underline underline-offset-4 hover:bg-tertiary-fixed hover:text-primary transition-none px-1"
-                >
-                  Email Direct
-                </a>
+            {LIVE_CHANNELS.length > 0 && (
+              <div className="border-t border-secondary pt-5">
+                <h3 className="font-mono text-xs text-quaternary">Channels & direct presence</h3>
+                <ul className="mt-3 space-y-2.5">
+                  {LIVE_CHANNELS.map((c) => {
+                    const external = c.href.startsWith("http");
+                    return (
+                      <li key={c.label}>
+                        <a
+                          href={c.href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          className="inline-flex items-center gap-1 text-md font-semibold text-primary underline decoration-neutral-300 underline-offset-4 outline-brand hover:decoration-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4"
+                        >
+                          {c.label}
+                          {external && <ArrowUpRight className="size-4 text-fg-quaternary" aria-hidden />}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="lg:col-span-7">
-            <form
-              ref={formRef}
-              onSubmit={onSubmit}
-              className="bg-surface p-8 lg:p-12"
-            >
-              <div className="mb-space-lg">
-                <label className="block font-label-sm text-label-sm uppercase tracking-wider text-secondary mb-3">
-                  1. What are you looking for? (Select one or more)
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {CHIPS.map((chip) => {
-                    const isSelected = selected.includes(chip);
+            <form ref={formRef} onSubmit={onSubmit} className="border-t border-primary pt-8">
+              <fieldset>
+                <legend className="text-sm font-medium text-secondary">
+                  What are you looking for? <span className="font-normal text-tertiary">(Select one or more)</span>
+                </legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {INTENTS.map((intent) => {
+                    const isSelected = selected.includes(intent);
                     return (
                       <button
-                        key={chip}
+                        key={intent}
                         type="button"
-                        onClick={() => toggle(chip)}
-                        className={`text-left font-label-sm text-label-sm uppercase tracking-wider px-3.5 py-3 flex items-center gap-2 transition-none ${
+                        aria-pressed={isSelected}
+                        onClick={() => toggle(intent)}
+                        className={cx(
+                          "inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2.5 text-sm font-semibold ring-1 transition duration-100 ease-linear ring-inset outline-brand focus-visible:outline-2 focus-visible:outline-offset-2",
                           isSelected
-                            ? "bg-surface-container-highest"
-                            : "bg-surface-container hover:bg-surface-container-high"
-                        }`}
+                            ? "bg-neutral-950 text-white ring-neutral-950"
+                            : "bg-primary text-secondary ring-primary hover:bg-secondary hover:text-primary",
+                        )}
                       >
-                        <span
-                          className={`w-3.5 h-3.5 inline-block ${
-                            isSelected ? "bg-tertiary-fixed" : "bg-surface-container-highest"
-                          }`}
-                        ></span>
-                        <span className="text-on-surface">{chip}</span>
+                        {isSelected && <Check className="size-4 text-brand-500" aria-hidden />}
+                        {intent}
                       </button>
                     );
                   })}
                 </div>
-                <input
-                  name="service_intent"
-                  type="hidden"
-                  value={selected.join("; ")}
+                <input name="service_intent" type="hidden" value={selected.join("; ")} />
+              </fieldset>
+
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <Input name="name" type="text" label="Your name" placeholder="e.g. Maya Lin" isRequired size="md" />
+                <Input
+                  name="email"
+                  type="email"
+                  label="Direct email"
+                  placeholder="maya@organization.com"
+                  isRequired
+                  size="md"
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-space-md">
-                <div>
-                  <label
-                    className="block font-label-sm text-label-sm uppercase tracking-wider text-secondary mb-2"
-                    htmlFor="contact-name"
-                  >
-                    2. Your Name *
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="e.g. Maya Lin"
-                    className="w-full bg-surface-container-low px-4 py-3.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container"
-                  />
-                </div>
-                <div>
-                  <label
-                    className="block font-label-sm text-label-sm uppercase tracking-wider text-secondary mb-2"
-                    htmlFor="contact-email"
-                  >
-                    3. Direct Email *
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="maya@organization.com"
-                    className="w-full bg-surface-container-low px-4 py-3.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container"
-                  />
-                </div>
-              </div>
-
-              <div className="mb-space-lg">
-                <label
-                  className="block font-label-sm text-label-sm uppercase tracking-wider text-secondary mb-2"
-                  htmlFor="project-description"
-                >
-                  4. What's broken, what are you building, or where are you stuck? *
-                </label>
-                <textarea
-                  id="project-description"
+              <div className="mt-6">
+                <TextArea
                   name="details"
-                  required
-                  rows={5}
+                  label="What's broken, what are you building, or where are you stuck?"
                   placeholder="Tell me about current timelines, team composition, software stack, or key bottlenecks..."
-                  className="w-full bg-surface-container-low px-4 py-3.5 font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none focus:bg-surface-container resize-y"
-                ></textarea>
+                  rows={5}
+                  isRequired
+                />
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">
-                  CONFIDENTIALITY GUARANTEED · NO SPAM
-                </span>
-                <button
-                  disabled={submitting}
-                  className={`inline-flex items-center justify-center gap-3 bg-primary text-on-primary font-label-md text-label-md uppercase px-8 py-4 hover:bg-tertiary-fixed hover:text-primary transition-none ${
-                    submitting ? "opacity-50" : ""
-                  }`}
+              <div className="mt-8 flex flex-col justify-between gap-4 border-t border-secondary pt-6 sm:flex-row sm:items-center">
+                <p className="text-sm text-tertiary">Confidentiality guaranteed. No spam.</p>
+                <Button
                   type="submit"
+                  size="xl"
+                  color="primary"
+                  isLoading={submitting}
+                  iconTrailing={sent ? undefined : ArrowRight}
                 >
-                  <span>{sent ? "Sent • Thank you" : submitting ? "Transmitting..." : "Send It"}</span>
-                  {!sent && (
-                    <span className="material-symbols-outlined text-lg">arrow_forward</span>
-                  )}
-                </button>
+                  {sent ? "Sent, thank you" : "Send it"}
+                </Button>
               </div>
 
               {sent && (
-                <div className="mt-6 p-4 bg-tertiary-fixed text-primary">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined">check_circle</span>
-                    <p className="font-label-md text-label-md uppercase tracking-wider font-bold">
-                      Inquiry logged. I will review and get back to you shortly.
-                    </p>
-                  </div>
+                <div role="status" className="mt-6 flex items-start gap-3 border-l-2 border-brand-500 py-1 pl-4 text-primary">
+                  <Check className="mt-0.5 size-5 shrink-0 text-fg-brand-primary" aria-hidden />
+                  <p className="text-md font-medium">Inquiry received. I will review and get back to you shortly.</p>
                 </div>
               )}
             </form>

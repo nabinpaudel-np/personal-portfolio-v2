@@ -1,107 +1,77 @@
 import type { MDXComponents } from "mdx/types";
+import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import Link from "next/link";
+import remarkGfm from "remark-gfm";
+import rehypeSlug from "rehype-slug";
+
+/** GFM (tables, strikethrough) + heading ids for in-page links. */
+export const mdxOptions: MDXRemoteProps["options"] = {
+  mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] },
+};
+
+/**
+ * Body copy and lists come from the `prose` class (styles/typography.css).
+ * The elements that carry the editorial look are rendered `not-prose` and styled
+ * here, because the vendor prose rules are unlayered and would beat utilities.
+ */
+const linkClass =
+  "not-prose font-medium text-primary underline decoration-brand-500 decoration-2 underline-offset-4 outline-brand hover:decoration-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export const mdxComponents: MDXComponents = {
-  h1: (props) => (
-    <h1
-      {...props}
-      className="font-headline-lg text-headline-md md:text-headline-lg text-on-surface uppercase tracking-tight leading-none mb-space-md mt-space-xl"
-    />
-  ),
   h2: (props) => (
     <h2
       {...props}
-      className="font-headline-md text-headline-sm md:text-headline-md text-on-surface uppercase tracking-tight leading-tight mb-space-sm mt-space-lg pt-space-sm border-t border-border-frame"
+      className="not-prose mt-14 mb-5 scroll-mt-24 text-display-xs font-bold tracking-display text-balance text-primary first:mt-0 md:text-display-sm"
     />
   ),
   h3: (props) => (
     <h3
       {...props}
-      className="font-label-md text-label-md uppercase tracking-widest text-primary font-bold mb-space-sm mt-space-md"
-    />
-  ),
-  p: (props) => (
-    <p
-      {...props}
-      className="font-body-md text-body-md text-on-surface leading-relaxed mb-space-md"
-    />
-  ),
-  ul: (props) => (
-    <ul
-      {...props}
-      className="font-body-md text-body-md text-on-surface list-disc pl-6 mb-space-md space-y-2 marker:text-primary"
-    />
-  ),
-  ol: (props) => (
-    <ol
-      {...props}
-      className="font-body-md text-body-md text-on-surface list-decimal pl-6 mb-space-md space-y-2 marker:text-primary marker:font-bold"
-    />
-  ),
-  li: (props) => <li {...props} className="pl-1" />,
-  blockquote: (props) => (
-    <blockquote
-      {...props}
-      className="border-l-4 border-primary bg-surface-container-low p-6 my-space-md font-body-lg text-body-lg text-on-surface italic"
-    />
-  ),
-  hr: () => <hr className="border-border-frame my-space-xl" />,
-  code: (props) => (
-    <code
-      {...props}
-      className="font-mono text-sm bg-surface-container-low px-1.5 py-0.5 text-on-surface border border-border-frame"
-    />
-  ),
-  pre: (props) => (
-    <pre
-      {...props}
-      className="bg-primary text-surface font-mono text-sm p-6 my-space-md overflow-x-auto border border-border-frame"
+      className="not-prose mt-10 mb-3 scroll-mt-24 text-xl font-semibold tracking-display text-primary first:mt-0 md:text-2xl"
     />
   ),
   a: ({ href, children, ...rest }) => {
     const isInternal = href?.startsWith("/") || href?.startsWith("#");
     if (isInternal && href) {
       return (
-        <Link
-          href={href}
-          className="text-primary underline underline-offset-4 hover:bg-tertiary-fixed hover:text-primary transition-none"
-        >
+        <Link href={href} className={linkClass}>
           {children}
         </Link>
       );
     }
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-primary underline underline-offset-4 hover:bg-tertiary-fixed transition-none"
-        {...rest}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" {...rest} className={linkClass}>
         {children}
       </a>
     );
   },
+  blockquote: (props) => (
+    <blockquote
+      {...props}
+      className="not-prose my-10 border-l-2 border-brand-500 pl-6 text-xl font-medium text-pretty text-primary [&_p+p]:mt-3 [&_strong]:font-bold"
+    />
+  ),
+  // eslint-disable-next-line @next/next/no-img-element -- markdown images carry their own alt
+  img: (props) => <img {...props} className="not-prose my-10 w-full rounded-3xl" />,
+  hr: () => <hr className="not-prose my-12 border-t border-secondary" />,
+  pre: (props) => (
+    <pre
+      {...props}
+      className="not-prose my-8 overflow-x-auto rounded-lg bg-neutral-950 p-5 font-mono text-sm leading-6 text-neutral-100 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em] [&_code]:font-normal [&_code]:text-inherit"
+    />
+  ),
+  code: (props) => (
+    <code
+      {...props}
+      className="not-prose rounded-sm bg-secondary px-1.5 py-0.5 font-mono text-[0.875em] font-medium break-words text-primary"
+    />
+  ),
   table: (props) => (
-    <div className="overflow-x-auto my-space-md border border-border-frame">
+    <div className="not-prose my-10 overflow-x-auto border-t border-primary">
       <table
         {...props}
-        className="w-full font-body-md text-body-md text-on-surface border-collapse"
+        className="w-full min-w-[32rem] border-collapse text-left text-md text-tertiary [&_td]:border-t [&_td]:border-secondary [&_td]:py-4 [&_td]:pr-6 [&_td]:align-top [&_th]:py-3 [&_th]:pr-6 [&_th]:font-mono [&_th]:text-xs [&_th]:font-normal [&_th]:text-quaternary"
       />
     </div>
   ),
-  thead: (props) => (
-    <thead {...props} className="bg-primary text-surface" />
-  ),
-  th: (props) => (
-    <th
-      {...props}
-      className="font-label-md text-label-md uppercase tracking-wider text-left p-4 border-b border-border-frame"
-    />
-  ),
-  td: (props) => (
-    <td {...props} className="p-4 border-b border-border-frame align-top" />
-  ),
-  strong: (props) => <strong {...props} className="font-bold text-primary" />,
-  em: (props) => <em {...props} className="italic" />,
 };

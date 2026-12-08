@@ -1,0 +1,44 @@
+/*
+ * Brand layer on top of Untitled UI's theme.css.
+ *
+ * theme.css stays untouched so `npx untitledui upgrade` keeps working; this file
+ * only overrides the tokens that make the site ours:
+ *   - Brand scale anchored on #FF6B35 (= brand-500).
+ *   - Archivo Variable (wght 100–900, wdth 62–125%) / JetBrains Mono Variable.
+ *   - Editorial radius scale: near-square corners everywhere.
+ *
+ * Usage rules (see docs/design-system.md):
+ *   - Primary actions are black (bg-primary-solid). Orange is the accent.
+ *   - Orange as a surface (brand-500) always carries neutral-950 text — white on
+ *     #FF6B35 is 2.8:1 and fails WCAG.
+ *   - Orange as text on light surfaces uses text-brand-secondary (brand-700, 5.2:1).
+ */
+
+@theme {
+    --font-body: "Archivo Variable", "Archivo", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Archivo Variable", "Archivo", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-brand-25: #fff9f5;
+    --color-brand-50: #fff2eb;
+    --color-brand-100: #ffe2d3;
+    --color-brand-200: #ffc6a8;
+    --color-brand-300: #ffa275;
+    --color-brand-400: #ff8452;
+    --color-brand-500: #ff6b35;
+    --color-brand-600: #e8551f;
+    --color-brand-700: #c2410c;
+    --color-brand-800: #9a3412;
+    --color-brand-900: #7c2d12;
+    --color-brand-950: #431407;
+
+    /* Editorial radius scale — overrides Untitled's rounder defaults so kit
+       components (inputs, selects, buttons) read square and print-like. */
+    --radius-xs: 1px;
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 4px;
+    --radius-2xl: 6px;
+    --radius-3xl: 8px;
+}

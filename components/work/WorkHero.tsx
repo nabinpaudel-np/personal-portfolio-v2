@@ -1,4 +1,6 @@
-import Container from "../layout/Container";
+import { ArrowDown } from "@untitledui/icons";
+import Container from "@/components/layout/Container";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 const INDEX = [
   { num: "01", label: "Webpoint", href: "#webpoint" },
@@ -7,51 +9,53 @@ const INDEX = [
   { num: "04", label: "Find Me University", href: "#findme-uni" },
 ];
 
+const META = [
+  { dt: "Experience", dd: "5+ years operational delivery" },
+  { dt: "Teams", dd: "Distributed (USA · UA · BR · NP)" },
+  { dt: "Ventures", dd: "Education, hospitality, product" },
+];
+
 export default function WorkHero() {
   return (
-    <section className="w-full bg-surface">
-      <Container className="py-space-xl lg:py-space-2xl">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-space-lg">
-          <div className="max-w-4xl">
-            <div className="flex items-center gap-3 mb-space-sm">
-              <span className="inline-block w-2.5 h-2.5 bg-tertiary-fixed"></span>
-              <span className="font-label-sm text-label-sm uppercase tracking-widest text-secondary">
-                ARCHIVE & OPERATIONAL TIMELINE / 019
-              </span>
-            </div>
-            <h1 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight leading-none mb-space-sm">
-              The work I've done.
-            </h1>
-            <p className="font-body-lg text-body-lg text-secondary max-w-2xl">
-              The short version is complicated. Here's the longer one.
-            </p>
-          </div>
-          <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-3 font-label-sm text-label-sm uppercase tracking-wider text-secondary">
-            <span className="bg-surface-container-high px-3 py-1.5 text-on-surface">
-              5+ Years Operational Delivery
-            </span>
-            <span className="bg-surface-container-high px-3 py-1.5 text-on-surface">
-              Distributed Teams (USA · UA · BR · NP)
-            </span>
-          </div>
-        </div>
+    <section className="pt-10 pb-8 md:pt-16 md:pb-12">
+      <Container>
+        <SectionHeader
+          as="h1"
+          eyebrow="Work"
+          title="The work I've done."
+          description="The short version is complicated. Here's the longer one."
+        />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-6">
-          {INDEX.map((i) => (
-            <a
-              key={i.num}
-              href={i.href}
-              className="p-3 bg-surface-container-low hover:bg-surface-container transition-none flex items-center justify-between group"
-            >
-              <span className="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">
-                {i.num} / {i.label}
-              </span>
-              <span className="material-symbols-outlined text-sm text-secondary group-hover:text-primary">
-                arrow_downward
-              </span>
-            </a>
+        <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-primary pt-5 sm:grid-cols-3 md:mt-16">
+          {META.map((m) => (
+            <div key={m.dt}>
+              <dt className="font-mono text-xs text-quaternary">{m.dt}</dt>
+              <dd className="mt-2 text-md text-primary">{m.dd}</dd>
+            </div>
           ))}
-        </div>
+        </dl>
+
+        <nav aria-label="Case studies" className="mt-12 md:mt-16">
+          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+            {INDEX.map((i) => (
+              <li key={i.num}>
+                <a
+                  href={i.href}
+                  className="group flex items-center justify-between gap-4 border-t border-primary py-4 text-md font-semibold text-primary outline-brand focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs font-normal text-quaternary">{i.num}</span>
+                    <span className="decoration-brand-500 decoration-2 underline-offset-4 group-hover:underline">{i.label}</span>
+                  </span>
+                  <ArrowDown
+                    aria-hidden
+                    className="size-4 text-fg-quaternary transition duration-200 group-hover:translate-y-0.5 group-hover:text-fg-brand-primary"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
     </section>
   );

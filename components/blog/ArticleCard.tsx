@@ -1,53 +1,98 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "@untitledui/icons";
 import type { PostMeta } from "@/lib/content";
 
-export default function ArticleCard({ post }: { post: PostMeta }) {
-  const tagsString = post.tags.join(" · ").toUpperCase();
-  const slug = post.slug;
+export function formatPostDate(date: string) {
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return date;
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+const titleLink =
+  "decoration-brand-500 decoration-[3px] underline-offset-[6px] outline-brand group-hover:underline after:absolute after:inset-0 focus-visible:outline-2";
+
+const arrowClass =
+  "text-fg-quaternary transition duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-fg-brand-primary";
+
+function Meta({ post }: { post: PostMeta }) {
   return (
-    <article className="bg-surface hover:bg-surface-container p-8 lg:p-10 flex flex-col justify-between group transition-none">
-      <div>
-        <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-border-frame">
-          <span
-            className={`px-2 py-0.5 border border-primary font-label-sm text-label-sm uppercase font-semibold ${
-              post.category === "AI & Modern Tech"
-                ? "bg-tertiary-fixed text-primary"
-                : ""
-            }`}
-          >
-            {post.category}
-          </span>
-          <span className="font-label-sm text-label-sm uppercase text-secondary">
-            {post.readTime}
-          </span>
+    <p className="font-mono text-xs text-quaternary">
+      <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+      <span aria-hidden> · </span>
+      {post.readTime} read
+    </p>
+  );
+}
+
+/** Editorial index row: meta, title (orange underline on hover), excerpt, arrow. Whole row is the link. */
+export default function ArticleCard({ post }: { post: PostMeta }) {
+  return (
+    <li className="group relative border-b border-secondary">
+      <article className="grid gap-4 py-8 md:grid-cols-12 md:gap-6 md:py-10">
+        <div className="flex items-start justify-between gap-4 md:col-span-3 md:block">
+          <div>
+            <p className="font-mono text-xs text-secondary">{post.category}</p>
+            <div className="mt-1.5">
+              <Meta post={post} />
+            </div>
+          </div>
+          <ArrowUpRight aria-hidden className={`size-6 shrink-0 md:hidden ${arrowClass}`} />
+          {post.coverImage && (
+            <div className="relative mt-5 hidden aspect-[4/3] overflow-hidden rounded-3xl bg-neutral-100 md:block">
+              <Image src={post.coverImage} alt="" fill sizes="(min-width: 1280px) 280px, 25vw" className="object-cover" />
+            </div>
+          )}
         </div>
-        <h3 className="font-headline-sm text-headline-sm text-on-surface tracking-tight mb-4 group-hover:underline decoration-2 underline-offset-4">
-          <Link className="block" href={`/blogs/${slug}`}>
+
+        <div className="md:col-span-8">
+          <h3 className="text-2xl font-bold tracking-display text-balance text-primary md:text-display-xs">
+            <Link href={`/blogs/${post.slug}`} className={titleLink}>
+              {post.title}
+            </Link>
+          </h3>
+          <p className="mt-3 line-clamp-3 max-w-2xl text-md text-tertiary md:text-lg">{post.excerpt}</p>
+        </div>
+
+        <div className="hidden justify-end md:col-span-1 md:flex">
+          <ArrowUpRight aria-hidden className={`size-7 ${arrowClass}`} />
+        </div>
+      </article>
+    </li>
+  );
+}
+
+/** Featured post: large two-column feature opening the list. */
+export function FeaturedArticle({ post }: { post: PostMeta }) {
+  return (
+    <article className="group relative grid gap-8 border-b border-secondary py-10 md:py-14 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-7">
+        <p className="font-mono text-xs text-quaternary">
+          <span className="text-brand-secondary">Featured</span>
+          <span aria-hidden> — </span>
+          {post.category}
+        </p>
+        <h2 className="mt-4 text-display-sm font-bold tracking-display text-balance text-primary md:text-display-lg">
+          <Link href={`/blogs/${post.slug}`} className={titleLink}>
             {post.title}
           </Link>
-        </h3>
-        <p className="font-body-md text-body-md text-secondary leading-relaxed mb-6">
-          {post.excerpt}
-        </p>
+        </h2>
       </div>
-      <div className="pt-6 border-t border-border-frame flex flex-col gap-4">
-        <div className="flex flex-wrap gap-1.5">
-          {post.tags.map((t) => (
-            <span
-              key={t}
-              className="px-2 py-0.5 border border-border-frame bg-surface-container-low font-label-sm text-label-sm uppercase text-on-surface"
-            >
-              {t}
-            </span>
-          ))}
+
+      <div className="flex flex-col lg:col-span-5 lg:pt-8">
+        {post.coverImage && (
+          <div className="relative mb-6 aspect-[4/3] overflow-hidden rounded-3xl bg-neutral-100">
+            <Image src={post.coverImage} alt="" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+          </div>
+        )}
+        <p className="text-lg text-pretty text-tertiary md:text-xl">{post.excerpt}</p>
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-secondary pt-4">
+          <Meta post={post} />
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+            Read article
+            <ArrowUpRight aria-hidden className={`size-5 ${arrowClass}`} />
+          </span>
         </div>
-        <Link
-          href={`/blogs/${slug}`}
-          className="font-label-md text-label-md uppercase font-bold text-on-surface group-hover:translate-x-1 inline-flex items-center gap-1 transition-transform self-end"
-        >
-          OPEN NOTE{" "}
-          <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
-        </Link>
       </div>
     </article>
   );

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Receipts from "@/components/home/Receipts";
+import Numbers from "@/components/home/Numbers";
 import WhatIDo from "@/components/home/WhatIDo";
-import ServicesPreview from "@/components/home/ServicesPreview";
+import WaysToWork from "@/components/home/WaysToWork";
 import SelectedWork from "@/components/home/SelectedWork";
 import CareerTimeline from "@/components/home/CareerTimeline";
 import FinalCTA from "@/components/home/FinalCTA";
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="w-full bg-surface">
+    <main>
       <Hero />
-      <Receipts />
+      <Numbers />
       <WhatIDo />
-      <ServicesPreview />
+      <WaysToWork />
       <SelectedWork />
       <CareerTimeline />
       <FinalCTA />

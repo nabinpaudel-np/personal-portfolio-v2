@@ -66,6 +66,7 @@ personal-portfolio-v2/
 │   ├── page.tsx                  # Home — composes 7 home/* sections
 │   ├── about/page.tsx            # /about — editorial bio, ventures, teaching, timeline
 │   ├── sitemap.ts                # /sitemap.xml generator
+│   ├── robots.ts                 # /robots.txt (allows all, points to the sitemap)
 │   ├── work/page.tsx             # /work — experience, case studies, teaching
 │   ├── blogs/                    # /blogs index (category filter) + /blogs/[slug]
 │   └── case-studies/             # /case-studies index + /case-studies/[slug]
@@ -98,7 +99,7 @@ personal-portfolio-v2/
 │   └── site.ts                   # Site constants, nav links, channels, free tools, extensions
 ├── docs/design-system.md         # Design rules (colors, type, components, don'ts)
 ├── docs/case-studies.md          # How to write a case study (blocks, images, story order)
-├── public/                       # hero-bg.jpeg (hero photo), NabinPaudel.jpg, robots.txt, optional hero.mp4/webm, case-studies/<slug>/ images
+├── public/                       # hero-bg.jpeg (hero photo), NabinPaudel.jpg, optional hero.mp4/webm, case-studies/<slug>/ images
 │   └── apps/                     # Standalone HTML tools from the old site, served as-is (see Routing → Old-site apps)
 ├── extensions/                   # Chrome extensions: Handoff Color Picker, Character Counter (see extensions/README.md)
 ├── next.config.mjs               # Next config + .html legacy redirects
@@ -120,7 +121,8 @@ Add more Untitled UI components with `npx untitledui@latest add <component> -y`.
 | `/blogs/[slug]`               | `app/blogs/[slug]/page.tsx`          | MDX post detail                |
 | `/case-studies`               | `app/case-studies/page.tsx`          | Index, folder cards 2 per row (off in v1) |
 | `/case-studies/[slug]`        | `app/case-studies/[slug]/page.tsx`   | MDX case study detail (off in v1) |
-| `/sitemap.xml`                | `app/sitemap.ts`                     | Generated from content + routes |
+| `/sitemap.xml`                | `app/sitemap.ts`                     | Generated from content + routes; leaves out pages switched off in `FEATURES` |
+| `/robots.txt`                 | `app/robots.ts`                      | Allows all, points to the sitemap |
 | `/apps`                       | `app/apps/page.tsx`                  | Index of the free tools         |
 | `/apps/handoff-color-picker`  | `app/apps/handoff-color-picker/page.tsx` | The Chrome extension's page  |
 | `/apps/privacy-policy`        | `app/apps/privacy-policy/page.tsx`   | Privacy policy for the tools    |
@@ -128,13 +130,21 @@ Add more Untitled UI components with `npx untitledui@latest add <component> -y`.
 
 ### Legacy redirects (`next.config.mjs`)
 
-To preserve SEO from the previous live site, these redirect permanently (308):
+To preserve SEO from the previous live site, these redirect permanently (308). The old site's real pages were
+`index.html`, `blogs.html`, the posts under `blogs/` and the tools in `apps/`; any other URL there served the homepage.
 
-| Old URL                              | New URL                  |
-| ------------------------------------ | ------------------------ |
-| `/blogs.html`                        | `/blogs`                 |
-| `/blogs/:slug.html`                  | `/blogs/:slug`           |
-| `/case-studies/:slug.html`           | `/case-studies/:slug`    |
+| Old URL                                         | New URL                                    |
+| ----------------------------------------------- | ------------------------------------------ |
+| `/index.html`                                   | `/`                                        |
+| `/blogs.html`                                   | `/blogs`                                   |
+| `/blogs/what-is-raci-matrix.html`               | `/blogs/raci-matrix`                       |
+| `/blogs/top-5-it-training-centers-in-kathmandu.html` | `/blogs/top-it-training-centers-kathmandu` |
+| `/blogs/assignments/...`                        | `/blogs` (old coursework, not carried over) |
+| `/blogs/:slug.html`                             | `/blogs/:slug`                             |
+| `/case-studies/:slug.html`                      | `/case-studies/:slug`                      |
+
+Posts whose slug changed are listed in `RENAMED_POSTS` at the top of `next.config.mjs`. If you rename a post, add
+its old slug there.
 
 ### Old-site apps (`public/apps/`)
 

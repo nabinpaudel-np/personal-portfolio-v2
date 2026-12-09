@@ -4,17 +4,16 @@ import path from "path";
 import { getAllPosts, getAllCaseStudies } from "@/lib/content";
 import { EXTENSIONS, FEATURES, SITE_URL } from "@/lib/site";
 
-const POSTS_DIR = path.join(process.cwd(), "content", "posts");
-const CASES_DIR = path.join(process.cwd(), "content", "case-studies");
 const APPS_DIR = path.join(process.cwd(), "public", "apps");
 
-function mtime(filepath: string): Date {
-  try {
-    return fs.statSync(filepath).mtime;
-  } catch {
-    return new Date();
-  }
-}
+/**
+ * Served at /sitemap.xml and listed in robots.txt (app/robots.ts). Pages switched off in FEATURES
+ * (lib/site.ts) stay out of it.
+ *
+ * `lastModified` is only set where there's a real date (a post's frontmatter `date`). A deploy clones
+ * the repo fresh, so file times would all read as the deploy time, and search engines learn to
+ * ignore a lastmod that changes on every build.
+ */
 
 /** Every HTML page dropped into `public/apps/` (the old site's tools, served as-is at /apps/...). */
 function appRoutes(): MetadataRoute.Sitemap {
@@ -28,43 +27,38 @@ function appRoutes(): MetadataRoute.Sitemap {
     .filter((f) => f.toLowerCase().endsWith(".html"))
     .map((f) => ({
       url: `${SITE_URL}/apps/${f.split(path.sep).map(encodeURIComponent).join("/")}`,
-      lastModified: mtime(path.join(APPS_DIR, f)),
       changeFrequency: "yearly",
       priority: 0.5,
     }));
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "monthly", priority: 1.0 },
-    { url: `${SITE_URL}/work`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/blogs`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${SITE_URL}/apps`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1.0 },
+    { url: `${SITE_URL}/work`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/blogs`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/apps`, changeFrequency: "yearly", priority: 0.5 },
     ...(FEATURES.caseStudies
-      ? [{ url: `${SITE_URL}/case-studies`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 }]
+      ? [{ url: `${SITE_URL}/case-studies`, changeFrequency: "weekly" as const, priority: 0.8 }]
       : []),
     ...EXTENSIONS.filter((e) => e.page).map((e) => ({
       url: `${SITE_URL}${e.page}`,
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    { url: `${SITE_URL}/apps/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/apps/privacy-policy`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const caseStudyRoutes: MetadataRoute.Sitemap = (FEATURES.caseStudies ? getAllCaseStudies() : []).map((cs) => ({
     url: `${SITE_URL}/case-studies/${cs.slug}`,
-    lastModified: mtime(path.join(CASES_DIR, `${cs.slug}.md`)),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const postRoutes: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${SITE_URL}/blogs/${post.slug}`,
-    lastModified: mtime(path.join(POSTS_DIR, `${post.slug}.md`)),
+    lastModified: post.date || undefined,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

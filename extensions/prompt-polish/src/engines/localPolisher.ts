@@ -2,7 +2,7 @@ import { compress } from "./compressor";
 
 /**
  * Instant local Polish: no API key, no network. It reads the intent (coding, email, writing, visual design,
- * analysis, brainstorming, and for students: essays, assignments and studying) and the domain ("my saas" →
+ * analysis, brainstorming, and for students: essays, assignments, research and studying) and the domain ("my saas" →
  * B2B SaaS) from keywords, tidies the request into a task line ("I want to generate poster" → "Generate a
  * poster"), and wraps it in a template for the chosen mode. It doesn't invent facts: missing details become a
  * [bracketed] slot for the user to fill in, which matters most for students, whose "write me essay" leaves out
@@ -15,6 +15,7 @@ export type Intent =
   | "email"
   | "essay"
   | "assignment"
+  | "research"
   | "study"
   | "writing"
   | "visual"
@@ -48,7 +49,7 @@ export function polishLocal(input: string, mode: PolishMode = "general"): Polish
   }
 
   const domain = detectDomain(raw);
-  const task = toTask(raw);
+  const task = studentTask(toTask(raw), intent);
   const effective: PolishMode = mode === "general" && intent === "coding" ? "coding" : mode;
 
   let text: string;
@@ -93,11 +94,22 @@ const MAKE_VISUAL = /\b(?:generate|create|make|design|draw|paint|illustrate|rend
 const VISUAL_LEAD = /^(?:an?\s+)?(?:image|picture|photo|illustration|drawing|painting|poster|logo)s?\s+(?:of|for)\b/i;
 const QUESTION = /^(?:what|which|how|why|when|where|should|is|are|does|do)\b/i;
 
-/* School and university work. */
-const ESSAY =
-  /\b(?:essays?|research papers?|term papers?|thesis|dissertation|literature review|lab report|book report|reflection paper|reflective (?:essay|journal)|annotated bibliography|personal statement)\b/i;
-const ASSIGNMENT =
-  /\b(?:assignments?|homework|home work|coursework|worksheet|problem sets?|exercises? (?:from|in|on)|answer (?:these|the following|this|all the) questions?|solve (?:these|this|the following|all the) (?:questions?|problems?|sums?))\b/i;
+/* School and university work, typed in a hurry: the key words also match common misspellings ("assignemt"). */
+const ESSAY_WORD = "(?:essays?|esays?|esseys?|eassys?|essy)";
+const ASSIGNMENT_WORD =
+  "(?:assignments?|assignemts?|assigments?|assignmnets?|assingments?|asignments?|assignements?|assignmets?|assginments?|assignmnts?)";
+const RESEARCH_WORD = "(?:research|reserch|reaserch|researh|resarch|reseach|reasearch)";
+const ESSAY = new RegExp(
+  `\\b(?:${ESSAY_WORD}|research papers?|term papers?|thesis|dissertation|literature review|lab report|book report|reflection paper|reflective (?:essay|journal)|annotated bibliography|personal statement)\\b`,
+  "i",
+);
+const ASSIGNMENT = new RegExp(
+  `\\b(?:${ASSIGNMENT_WORD}|homework|home work|coursework|worksheet|problem sets?|exercises? (?:from|in|on)|answer (?:these|the following|this|all the) questions?|solve (?:these|this|the following|all the) (?:questions?|problems?|sums?))\\b`,
+  "i",
+);
+/** Researching a topic to learn it or write it up. Market, user or competitor research is analysis. */
+const RESEARCH = new RegExp(`\\b${RESEARCH_WORD}\\b`, "i");
+const BUSINESS_RESEARCH = /\b(?:market|user|customer|competitor|competitive|ux|keyword|product)\s+research\b/i;
 const STUDY =
   /\b(?:learn|learning|teach me|study|studying|revise|revising|revision|exams?|midterms?|finals|quiz me|flash ?cards|test prep|syllabus|lecture|semester|class notes|notes on|tutor|understand)\b/i;
 
@@ -112,6 +124,7 @@ export function detectIntent(text: string): Intent {
   if (EMAIL.test(text)) return "email";
   if (IDEAS.test(text) && !WRITING_VERBS.test(text)) return "brainstorming";
   if (ESSAY.test(text)) return "essay";
+  if (RESEARCH.test(text) && !BUSINESS_RESEARCH.test(text)) return "research";
   if (ASSIGNMENT.test(text)) return "assignment";
   if (STUDY.test(text)) return "study";
   if (CODE_WEAK.test(text) && !WRITING_NOUNS.test(text)) return "coding";
@@ -165,7 +178,8 @@ const SUBJECTS: [RegExp, string][] = [
   [/\bstatistics\b|\bstats\b|\bprobability\b/i, "statistics"],
   [/\bphysics\b/i, "physics"],
   [/\bchemistry\b/i, "chemistry"],
-  [/\bbiology\b/i, "biology"],
+  // "photo…sis" also catches a misspelled photosynthesis ("photothynsesis").
+  [/\bbiology\b|\bphoto[a-z]*sis\b|\bgenetics\b|\bdna\b|\bevolution\b|\becosystems?\b|\bcells?\b/i, "biology"],
   [/\bhistory\b/i, "history"],
   [/\bgeography\b/i, "geography"],
   [/\beconomics\b|\bmicroeconomics\b|\bmacroeconomics\b/i, "economics"],
@@ -178,6 +192,7 @@ const SUBJECTS: [RegExp, string][] = [
   [/\bsociology\b/i, "sociology"],
   [/\bphilosophy\b/i, "philosophy"],
   [/\bpolitical science\b|\bpolitics\b/i, "political science"],
+  [/\bmarketing\b/i, "marketing"],
   [/\bbusiness studies\b|\bmanagement\b/i, "business"],
   [/\bnursing\b/i, "nursing"],
 ];
@@ -234,12 +249,26 @@ function asInstruction(t: string): string {
   return `help me ${rest}`;
 }
 
+/** "esay" → "essay", "assignemt" → "assignment", "reserch" → "research", so the rest of the task line reads them. */
+const SCHOOL_WORDS: [RegExp, string][] = [
+  [new RegExp(`\\b${ESSAY_WORD}\\b`, "gi"), "essay"],
+  [new RegExp(`\\b${ASSIGNMENT_WORD}\\b`, "gi"), "assignment"],
+  [new RegExp(`\\b${RESEARCH_WORD}\\b`, "gi"), "research"],
+];
+function fixSchoolWords(t: string): string {
+  for (const [re, word] of SCHOOL_WORDS) {
+    t = t.replace(re, (w) => (word !== "research" && /s$/i.test(w) && !/^essy$/i.test(w) ? `${word}s` : word));
+  }
+  return t;
+}
+
 function toTask(raw: string): string {
   // Long or multi-line prompts are kept as written; only a short request gets tidied into a sentence.
   if (raw.includes("\n") || raw.split(/\s+/).length > 40) return raw;
 
   // The compressor's clean-up first: greetings, "could you please", "thanks in advance" and other filler.
   let t = compress(raw).text.replace(/\s+/g, " ").trim() || raw.replace(/\s+/g, " ").trim();
+  t = fixSchoolWords(t);
   t = asInstruction(t);
   // "write me essay" → "write essay" (the article is added below); "give me ideas" keeps its "me".
   t = t.replace(
@@ -266,6 +295,37 @@ function toTask(raw: string): string {
   if (!/[.!?:]$/.test(t)) t += ".";
   return t;
 }
+
+/**
+ * A student's one-liner, said the way a brief would say it: "do research on topic of X" → "Research this topic:
+ * X." and "do assignment of X" → "Write an assignment on X." (a written assignment, not a set of questions).
+ */
+const RESEARCH_TOPIC = new RegExp(
+  `^(?:help me\\s+)?(?:(?:do|make|conduct|carry out)\\s+)?(?:(?:a|some|deep|detailed|in-depth|proper)\\s+)*${RESEARCH_WORD}(?:\\s+|(?=[.!?]*$))(?:(?:on|about|into|regarding)\\s+)?(?:(?:(?:the|a)\\s+)?(?:topic|subject)\\s+)?(?:(?:of|on|about)\\s+|:\\s*)?(.*?)[.!?]*$`,
+  "i",
+);
+const ASSIGNMENT_TOPIC = new RegExp(
+  `^(?:help me\\s+)?(?:do|write|make|complete|prepare|create|finish)\\s+(?:(?:an?|my|the|this)\\s+)?((?:[\\w-]+\\s+){0,2}?)${ASSIGNMENT_WORD}\\s+(?:on|of|about|regarding)\\s+(?:the\\s+topic\\s+(?:of\\s+)?|topic\\s+(?:of\\s+)?)?(.+?)[.!?]*$`,
+  "i",
+);
+
+function studentTask(task: string, intent: Intent): string {
+  if (intent === "research") {
+    const topic = task.match(RESEARCH_TOPIC)?.[1]?.trim();
+    if (topic === undefined) return task;
+    return `Research this topic: ${topic || "[your topic]"}.`;
+  }
+  if (intent === "assignment") {
+    const m = task.match(ASSIGNMENT_TOPIC);
+    if (!m || /^(?:this|these|my|the following)\b/i.test(m[2]!)) return task;
+    const kind = `${m[1]!.toLowerCase()}assignment`;
+    return `Write ${article(kind)} ${kind} on ${m[2]}.`;
+  }
+  return task;
+}
+
+/** "Write an assignment on X": a piece of writing, as opposed to questions to work through. */
+const WRITTEN_ASSIGNMENT = /^Write an? (?:[\w-]+ ){0,2}?assignment on /;
 
 function article(phrase: string): string {
   return /^[aeiou]/i.test(phrase) && !/^(?:uni|use|one)/i.test(phrase) ? "an" : "a";
@@ -325,7 +385,9 @@ function generalTemplate(task: string, raw: string, intent: Intent, domain: stri
     case "essay":
       return essayTemplate(task, raw);
     case "assignment":
-      return assignmentTemplate(task, raw);
+      return WRITTEN_ASSIGNMENT.test(task) ? writtenAssignmentTemplate(task, raw) : assignmentTemplate(task, raw);
+    case "research":
+      return researchTemplate(task, raw);
     case "study":
       return studyTemplate(task, raw);
     case "analysis":
@@ -571,7 +633,7 @@ function essayTemplate(task: string, raw: string): string {
 
 /** "do this assignment" says nothing about it; say what's wanted instead. */
 const VAGUE_ASSIGNMENT =
-  /^(?:do|complete|solve|finish|answer|help (?:me )?with)\s+(?:this|my|the|these|all)\s+(?:[\w-]+\s+){0,2}?(?:assignment|homework|home work|coursework|worksheet|questions?|problems?)(?:\s+for me)?[.!?]?$/i;
+  /^(?:do|complete|solve|finish|answer|help (?:me )?with)\s+(?:(?:this|my|the|these|all)\s+(?:[\w-]+\s+){0,2}?)?(?:assignments?|homework|home work|coursework|worksheets?|questions?|problems?)(?:\s+for me)?[.!?]?$/i;
 
 function assignmentTemplate(task: string, raw: string): string {
   const subject = detectSubject(raw);
@@ -593,6 +655,55 @@ function assignmentTemplate(task: string, raw: string): string {
       "End with 2 or 3 practice questions like these, with answers at the very end, so I can check that I understood.",
     ])}`,
     `${FILL_IN}\n${bullets(fill)}`,
+    ASK_FIRST,
+  ].join("\n\n");
+}
+
+/** An assignment that's a piece of writing on a topic ("digital marketing tools in the age of AI"). */
+function writtenAssignmentTemplate(task: string, raw: string): string {
+  const subject = detectSubject(raw);
+  const role = subject ? `expert ${subject} writer and academic tutor` : "expert academic writer and tutor";
+  const fill = [
+    `Subject and level: ${subject ? `${subject}, [e.g. Grade 12, first-year university]` : "[e.g. Grade 12 Business, first-year university Marketing]"}`,
+    ...(hasMaterial(raw) ? [] : ["The brief or question (optional): [paste it exactly, if your teacher gave one]"]),
+    "Length: [e.g. 1,500 words]",
+    "Citation style: [e.g. APA 7, MLA, Harvard, or none]",
+    "Points it must cover (optional): [anything your teacher asked for]",
+  ];
+  return [
+    `Act as ${article(role)} ${role}.`,
+    block(task),
+    `Requirements:\n${bullets([
+      "Structure it as a proper assignment: an introduction, sections with clear headings, and a conclusion.",
+      "Use current, real examples and explain why each one matters; define key terms the first time you use them.",
+      "Write at the level and length below, in clear, simple language, and cite sources in the style below. Don't invent sources, quotes, or statistics.",
+      "After it, add a short outline of the main points so I can check it and rework it in my own words.",
+    ])}`,
+    `${FILL_IN}\n${bullets(fill)}`,
+    ASK_FIRST,
+  ].join("\n\n");
+}
+
+/** Researching a topic: what it is, the key points, real sources, at the student's level. */
+function researchTemplate(task: string, raw: string): string {
+  const subject = detectSubject(raw);
+  const role = subject ? `expert ${subject} researcher and tutor` : "expert researcher and tutor";
+  return [
+    `Act as ${article(role)} ${role}.`,
+    block(task),
+    `Requirements:\n${bullets([
+      "Start with a short overview in plain words, then cover the key points under clear headings.",
+      "Explain the key terms, and give a real example or two.",
+      "Back the main points with credible sources (textbooks, journals, government or university sites) and list them at the end, with links where you can. Don't invent sources, quotes, or statistics, and say when something is uncertain or debated.",
+      "Finish with a short summary I can turn into my own notes or assignment.",
+    ])}`,
+    `${FILL_IN}\n${bullets([
+      "What it's for: [e.g. a class report, a presentation, exam revision]",
+      `My level: ${subject ? "[e.g. Grade 10, first-year university]" : "[subject and level, e.g. Grade 10 Biology, first-year university]"}`,
+      "Length: [e.g. one page of notes, 1,000 words, 10 slides]",
+      "Questions to answer or angle to take (optional): [what your teacher asked for]",
+      "Citation style (optional): [e.g. APA 7, MLA, Harvard]",
+    ])}`,
     ASK_FIRST,
   ].join("\n\n");
 }
@@ -638,6 +749,28 @@ function conciseTemplate(task: string, raw: string, intent: Intent): string {
           : ["One clear subject and a simple composition.", "Consistent style, lighting, and colors.", "No text unless asked for."];
     return [task, `Keep it simple:\n${bullets(tips)}`].join("\n\n");
   }
+  if (intent === "research") {
+    return [
+      task,
+      "Answer directly and concisely:\n" +
+        bullets(["The key points under short headings, in plain words.", "One real example.", "Credible sources at the end; don't invent any."]),
+    ].join("\n\n");
+  }
+  if (intent === "essay" || (intent === "assignment" && WRITTEN_ASSIGNMENT.test(task))) {
+    const essay = intent === "essay";
+    return [
+      essay ? withTopic(task) : task,
+      "Keep it tight:\n" +
+        bullets([
+          `Return only the ${essay ? "essay" : "assignment"}, with no preamble or notes.`,
+          essay
+            ? "A clear thesis, one point per paragraph, and a conclusion; don't invent sources."
+            : "An introduction, sections with headings, and a conclusion; real examples, no invented sources.",
+          `Length and level: [e.g. ${essay ? "800 words, Grade 11" : "1,000 words, first-year university"}]`,
+        ]),
+      ASK_FIRST_SHORT,
+    ].join("\n\n");
+  }
   if (intent === "assignment" || intent === "study") {
     const vague = intent === "assignment" && VAGUE_ASSIGNMENT.test(task);
     return [
@@ -649,18 +782,6 @@ function conciseTemplate(task: string, raw: string, intent: Intent): string {
             : ["Explain it in plain words with one example.", "Keep it short enough to revise from.", "No preamble."],
         ),
       ...(vague ? [ASK_FIRST_SHORT] : []),
-    ].join("\n\n");
-  }
-  if (intent === "essay") {
-    return [
-      withTopic(task),
-      "Keep it tight:\n" +
-        bullets([
-          "Return only the essay, with no preamble or notes.",
-          "A clear thesis, one point per paragraph, and a conclusion; don't invent sources.",
-          "Length and level: [e.g. 800 words, Grade 11]",
-        ]),
-      ASK_FIRST_SHORT,
     ].join("\n\n");
   }
   if (intent === "writing" || intent === "email") {

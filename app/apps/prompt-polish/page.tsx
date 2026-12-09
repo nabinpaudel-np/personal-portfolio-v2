@@ -89,8 +89,8 @@ Q3 launch sync, Oct 14
 
 const FEATURES_LIST = [
   "Four polish styles: General, Coding / Debug, Step-by-Step Reasoning, and Concise & Direct",
-  "For students: “write me essay” or “do this assignment” becomes a brief with slots for the question, level, length and citation style, and asks the AI to explain its working",
-  "Briefs for posters, logos and images, emails, essays, code and analysis, picked from what you typed",
+  "For students: research, essay and assignment prompts become briefs with slots for the level, length and citation style, and the AI asks for any you leave blank",
+  "Briefs for research, essays, posters, logos and images, emails, code and analysis, picked from what you typed",
   "Compress never changes code blocks, links, numbers, quoted text or {variables}",
   "Your impact in the popup: tokens saved and prompts polished, all time and this week",
   "A switch for each of the five sites",
@@ -218,14 +218,16 @@ export default function PromptPolishPage() {
           </h2>
           <div className="max-w-[65ch] space-y-5 text-body-lg text-pretty text-secondary lg:col-span-7">
             <p>
-              I’m a project manager, and a lot of my day now goes through AI chat tools: status summaries, meeting
-              notes, first drafts, quick research. I noticed that the answer depended less on the tool than on how I
-              asked. A rushed one-line prompt got a generic answer. A long one full of “could you please” and
-              “basically” cost more tokens and said no more.
+              I’ve watched a lot of people struggle with AI tools. Not because the tools are bad, but because writing
+              a good prompt is hard, and nobody teaches it. A student asks Gemini to “do research on topic of use of
+              photosynthesis” and gets a generic answer, because the AI had to guess their level, the length, what it’s
+              for and which sources to trust.
             </p>
             <p>
-              So I built something that fixes both without leaving the chat box, and that runs entirely in the browser:
-              no account, no server, nothing to send anywhere.
+              Prompt Polish turns that one line into a proper brief and has the AI ask for anything that’s missing. It
+              also trims long prompts full of “could you please” and “basically”, which cost more tokens and say no
+              more. It all happens in the chat box and runs entirely in the browser: no account, no server, nothing to
+              send anywhere.
             </p>
           </div>
         </Container>

@@ -96,13 +96,19 @@ Turn rough prompts into clear, structured ones and trim filler from long prompts
 **Description:**
 
 ```
-I'm a project manager, and a lot of my day now goes through AI chat tools: status summaries, meeting notes, first drafts, quick research. I noticed that the answers I got depended less on the tool and more on how I asked. A rushed one-line prompt got a generic answer. A long prompt full of "could you please" and "basically" cost more tokens and said no more. I built Prompt Polish & Token Saver to fix both without leaving the chat box.
+I've watched a lot of people struggle with AI tools. Not because the tools are bad, but because writing a good prompt is hard, and nobody teaches it.
+
+Take a student who uses Gemini for school. They type "do research on topic of use of photosynthesis" or "do assignment of digital marketing tools in age of AI" and press Enter. The AI has to guess everything that matters: their level, how long it should be, what it's for, which sources to trust. So the answer comes back generic, and they don't know why.
+
+Prompt Polish & Token Saver fixes that without leaving the chat box. It won't write the perfect prompt for you, but in one click it turns a rushed one-liner into a much better one.
 
 Start typing in ChatGPT, Claude, Gemini, Perplexity or DeepSeek and a small pill appears above the prompt box.
 
-Polish (Alt+P) turns a short prompt into a structured one: a role, the task, clear requirements and a slot for the details only you know. "write cold email for my saas" becomes a ready-to-send brief for a B2B SaaS copywriter. Pick a style from the pill's menu: General, Coding / Debug, Step-by-Step Reasoning, or Concise & Direct.
+Polish (Alt+P) turns that one line into a proper brief. "do research on topic of use of photosynthesis" becomes a research brief for a biology tutor: an overview in plain words, the key points under headings, real sources listed at the end, and a summary to turn into notes. "do assignment of digital marketing tools in age of AI" becomes a written assignment with an introduction, headed sections, real examples and a conclusion. Typing in a hurry is fine: it recognises common misspellings like "assignemt".
 
-Made for students too: "write me essay" or "do this assignment" becomes a proper brief that asks the AI to show its working and explain each step, with [bracketed] slots for what a good answer needs: the essay question, your level, the length and the citation style. Leave a slot blank and the AI asks you for it first, or reply "skip" for a general answer.
+Each brief lists what a good answer needs, such as your level, the length and the citation style, under "Fill in before sending". Leave one blank and the AI asks you for it before answering, or reply "skip" for a general answer.
+
+It helps beyond school too: "write cold email for my saas" becomes a ready-to-send brief for a B2B SaaS copywriter. Pick a style from the pill's menu: General, Coding / Debug, Step-by-Step Reasoning, or Concise & Direct.
 
 Compress (Alt+C) trims filler from long prompts, such as greetings, hedges, "in order to" and repeated lines, and shows about how many tokens you'll save before you click. Code blocks, links, numbers, quoted text and {variables} are never changed.
 
@@ -110,7 +116,7 @@ Changed your mind? Undo (Ctrl+Z, ⌘Z on a Mac) brings back exactly what you wro
 
 Main features
 • Works on ChatGPT, Claude, Gemini, Perplexity and DeepSeek, in light and dark mode
-• Templates for essays, assignments and studying, plus emails, writing, posters and logos, code, and analysis
+• Briefs for research, essays, assignments and studying, plus emails, writing, posters and logos, code, and analysis
 • Instant local templates: no account, no server, nothing leaves your browser
 • Token savings counted with OpenAI's tokenizer (other models count a little differently, so it's an estimate)
 • Your impact in the popup: tokens saved and prompts polished, all time and this week
@@ -121,7 +127,7 @@ Private by design
 Polish and Compress run entirely in your browser. If you add your own API key, the key stays in Chrome's storage on your computer, and only the prompts you choose to polish are sent, straight from your browser to the provider you picked. There is no server of mine in between, and nothing is collected.
 
 This is the first version
-Version 1.0 covers the prompts I write most. I'll keep improving the templates and adding sites. If something would make your prompts better, tell me on LinkedIn: linkedin.com/in/innabinpaudel
+Version 1.0 covers the prompts I see people struggle with most. I'll keep improving the templates and adding sites. If something would make your prompts better, tell me on LinkedIn: linkedin.com/in/innabinpaudel
 
 Made by Nabin Paudel. More free tools: https://paudelnabin.com.np/apps
 ```

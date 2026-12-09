@@ -48,7 +48,7 @@ export function systemPrompt(mode: PolishMode): string {
     "Keep the person's intent, facts, numbers, names, constraints, code, links and language exactly. Don't answer the prompt and don't add facts.",
     "Make it clear and specific. Where an important detail is missing, add a short placeholder in [square brackets] for the person to fill in.",
     'If you add placeholders, end the prompt with this line, word for word (for an image or design, put it right after the task instead, since image tools start straight away): "Before you start: anything still in [square brackets] is a blank I haven\'t filled in, even if it shows examples, so don\'t pick one for me. If any are left, don\'t answer yet. Ask me for them in one short numbered list, and tell me I can reply \"skip\" to get a general answer based on sensible assumptions, which you\'ll state. If everything is filled in, go ahead."',
-    "For school or university work (essays, assignments, studying), add placeholders for the question, level, length and citation style where they're missing, and ask the assistant to explain its working so the person learns from the answer.",
+    "For school or university work (essays, assignments, research, studying), add placeholders for the question, level, length and citation style where they're missing, and ask the assistant to explain its working so the person learns from the answer.",
     MODE_GUIDANCE[mode],
     "Return only the rewritten prompt: no preamble, no explanation, no surrounding quotes or code fences.",
   ].join("\n");

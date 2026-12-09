@@ -146,12 +146,51 @@ describe("students", () => {
   });
 
   it("tells the assistant to ask for unfilled slots first, with 'skip' for a general answer", () => {
-    for (const input of ["write me essay", "do this assignment", "I want to learn sql"]) {
+    for (const input of ["write me essay", "do this assignment", "I want to learn sql", "do research on volcanoes", "write an assignment on supply chains"]) {
       const out = polishLocal(input).text;
       expect(out.endsWith("If everything is filled in, go ahead.")).toBe(true);
       expect(out).toContain("is a blank I haven't filled in, even if it shows examples");
       expect(out).toContain('reply "skip" to get a general answer');
     }
+  });
+
+  it("briefs a research request, with the topic, sources and slots", () => {
+    const out = polishLocal("do research on topic of Use of Photothynsesis").text;
+    expect(out).toMatch(/^Act as an expert biology researcher and tutor\./);
+    expect(out).toContain("Task: Research this topic: Use of Photothynsesis.");
+    expect(out).toContain("Don't invent sources, quotes, or statistics");
+    for (const slot of ["What it's for:", "My level:", "Length:", "Citation style (optional):"]) expect(out).toContain(slot);
+    expect(out.endsWith("If everything is filled in, go ahead.")).toBe(true);
+  });
+
+  it.each([
+    ["research about climate change", "Research this topic: climate change."],
+    ["can you please do some research on the french revolution", "Research this topic: the french revolution."],
+    ["do research on the topic of AI in healthcare", "Research this topic: AI in healthcare."],
+    ["do research", "Research this topic: [your topic]."],
+  ])("research task: %s", (input, task) => {
+    expect(polishLocal(input).text).toContain(`Task: ${task}`);
+  });
+
+  it("leaves market and user research to the analysis template", () => {
+    expect(polishLocal("do market research on meal kits").intent).toBe("analysis");
+  });
+
+  it("treats an assignment on a topic as writing, not questions to work through", () => {
+    const out = polishLocal("do assignemt of diigtal marketing tools in age of AI").text;
+    expect(out).toMatch(/^Act as an expert marketing writer and academic tutor\./);
+    expect(out).toContain("Task: Write an assignment on diigtal marketing tools in age of AI.");
+    expect(out).toContain("an introduction, sections with clear headings, and a conclusion");
+    expect(out).not.toContain("practice questions");
+    expect(polishLocal("do my marketing assignment about tiktok ads").text).toContain("Task: Write a marketing assignment on tiktok ads.");
+    expect(polishLocal("do assignemt of diigtal marketing tools", "concise").text).toContain("Return only the assignment");
+  });
+
+  it("reads misspelled school words", () => {
+    expect(polishLocal("write me esay on climate").text).toContain("Task: Write an essay on climate.");
+    expect(polishLocal("do assignemt").text).toContain("Task: Help me complete this assignment");
+    expect(polishLocal("do my assignments").text).toContain("Task: Help me complete this assignment");
+    expect(polishLocal("reserch about volcanoes").intent).toBe("research");
   });
 
   it("makes the essay question optional when the prompt already names the topic", () => {

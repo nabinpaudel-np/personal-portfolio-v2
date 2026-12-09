@@ -1,3 +1,12 @@
+/**
+ * Old site posts whose slug changed in the move (old .html name → new slug). Checked before the
+ * generic `/blogs/:slug.html` rule below, which would otherwise send them to a page that doesn't exist.
+ */
+const RENAMED_POSTS = {
+  "what-is-raci-matrix": "raci-matrix",
+  "top-5-it-training-centers-in-kathmandu": "top-it-training-centers-kathmandu",
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -11,8 +20,27 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The old site was static .html pages; send its URLs to the new ones (308, permanent).
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
       {
         source: "/blogs.html",
+        destination: "/blogs",
+        permanent: true,
+      },
+      ...Object.entries(RENAMED_POSTS).flatMap(([from, to]) =>
+        [`/blogs/${from}.html`, `/blogs/${from}`].map((source) => ({
+          source,
+          destination: `/blogs/${to}`,
+          permanent: true,
+        })),
+      ),
+      // Old coursework pages under /blogs/assignments/ weren't carried over.
+      {
+        source: "/blogs/assignments/:path*",
         destination: "/blogs",
         permanent: true,
       },

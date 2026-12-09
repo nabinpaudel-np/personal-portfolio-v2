@@ -3,7 +3,12 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
     extend: {
         theme: {
-            text: ["display-xs", "display-sm", "display-md", "display-lg", "display-xl", "display-2xl"],
+            // Font sizes, so a size class isn't mistaken for a text colour and dropped when merged.
+            // The second row is the site's type scale (styles/brand.css).
+            text: [
+                "display-xs", "display-sm", "display-md", "display-lg", "display-xl", "display-2xl",
+                "hero", "h2", "h3", "h4", "body-lg", "body", "ui", "meta",
+            ],
         },
     },
 });

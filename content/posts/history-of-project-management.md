@@ -1,6 +1,7 @@
 ---
 slug: history-of-project-management
 title: "From the Pyramids to PMBOK: A Brief History of Project Management"
+headline: "From the *Pyramids* to *PMBOK*: A Brief History of Project Management"
 category: Project Management
 date: "2023-12-11"
 readTime: "6 min"

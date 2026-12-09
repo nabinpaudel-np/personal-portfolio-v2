@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  Runs the real picker (picker.js) on a render of the demo page and holds the pointer at ?x=&y=,
+  so the screenshot shows the actual loupe and readout.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { margin: 0; }
+      html, body { height: 100%; overflow: hidden; }
+      img { display: block; width: 100vw; height: 100vh; }
+    </style>
+    <script>
+      // The picker keeps its shadow root closed; open it here so this page can move the pointer inside it.
+      const attachShadow = Element.prototype.attachShadow;
+      Element.prototype.attachShadow = function (init) {
+        return attachShadow.call(this, { ...init, mode: "open" });
+      };
+      // Headless Chrome first lays the page out a little shorter (room for browser UI), then resizes to
+      // the requested size just before it captures. Give the picker the final size from the start, and
+      // swallow the resize, which would otherwise cancel it (its screenshot would no longer match).
+      const size = new URLSearchParams(location.search);
+      innerWidth = +size.get("w");
+      innerHeight = +size.get("h");
+      addEventListener("resize", (event) => event.stopImmediatePropagation(), true);
+    </script>
+    <script src="/color-picker/picker.js"></script>
+  </head>
+  <body>
+    <img src="/store/.work/page.png" alt="" />
+    <!-- Holds the load event (and so the screenshot) until the picker is drawn; see make-images.py. -->
+    <iframe src="/wait" hidden></iframe>
+    <script>
+      const params = new URLSearchParams(location.search);
+      (async () => {
+        const blob = await (await fetch("/store/.work/page.png")).blob();
+        const dataUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(blob);
+        });
+        await globalThis.__npColorPicker.start(dataUrl);
+        const layer = document.querySelector("np-color-picker").shadowRoot.querySelector(".layer");
+        layer.dispatchEvent(new PointerEvent("pointermove", { clientX: +params.get("x"), clientY: +params.get("y"), bubbles: true }));
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        fetch("/ready");
+      })();
+    </script>
+  </body>
+</html>

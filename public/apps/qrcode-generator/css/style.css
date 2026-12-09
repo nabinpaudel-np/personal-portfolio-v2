@@ -1,0 +1,47 @@
+/* QR code generator. The theme, header, footer, fields and buttons come from /apps/_shared/apps.css. */
+
+.form {
+    display: grid;
+    gap: 20px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form .btn {
+    margin-top: 4px;
+}
+
+/* Preview: the code on a white tile (scanners need the light quiet zone in both themes), centred in the panel. */
+.preview {
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding-block: 8px;
+}
+
+.qr-frame {
+    padding: 16px;
+    border-radius: var(--radius);
+    background: #ffffff;
+    box-shadow: var(--shadow-xs);
+    line-height: 0;
+}
+
+#qrCanvas {
+    display: block;
+    width: 256px;
+    height: 256px;
+    max-width: 100%;
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Handoff Color Picker",
+  "version": "1.0.0",
+  "description": "Pick any color on a web page with a zoomed loupe and copy it as HEX, RGB or HSL. Made for checking UI colors before handoff.",
+  "homepage_url": "https://paudelnabin.com.np/apps/handoff-color-picker",
+  "minimum_chrome_version": "102",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Handoff Color Picker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "commands": {
+    "pick-color": {
+      "suggested_key": { "default": "Alt+Shift+C" },
+      "description": "Pick a color from the page"
+    }
+  }
+}

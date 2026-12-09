@@ -1,13 +1,15 @@
 import { ArrowDown } from "@untitledui/icons";
 import Container from "@/components/layout/Container";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { FEATURES } from "@/lib/site";
+import { cx } from "@/utils/cx";
 
 const INDEX = [
-  { num: "01", label: "Webpoint", href: "#webpoint" },
-  { num: "02", label: "Trainingpoint", href: "#trainingpoint" },
-  { num: "03", label: "Sip Society", href: "#sip-society" },
-  { num: "04", label: "Find Me University", href: "#findme-uni" },
-];
+  { label: "Webpoint", href: "#webpoint" },
+  { label: "Trainingpoint", href: "#trainingpoint" },
+  { label: "Sip Society", href: "#sip-society" },
+  ...(FEATURES.findMeUniversity ? [{ label: "Find Me University", href: "#findme-uni" }] : []),
+].map((entry, i) => ({ ...entry, num: String(i + 1).padStart(2, "0") }));
 
 const META = [
   { dt: "Experience", dd: "5+ years operational delivery" },
@@ -29,23 +31,23 @@ export default function WorkHero() {
         <dl className="mt-12 grid grid-cols-1 gap-6 border-t border-primary pt-5 sm:grid-cols-3 md:mt-16">
           {META.map((m) => (
             <div key={m.dt}>
-              <dt className="font-mono text-xs text-quaternary">{m.dt}</dt>
-              <dd className="mt-2 text-md text-primary">{m.dd}</dd>
+              <dt className="font-mono text-meta text-quaternary">{m.dt}</dt>
+              <dd className="mt-2 text-body text-primary">{m.dd}</dd>
             </div>
           ))}
         </dl>
 
         <nav aria-label="Case studies" className="mt-12 md:mt-16">
-          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className={cx("grid grid-cols-1 gap-x-6 sm:grid-cols-2", INDEX.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
             {INDEX.map((i) => (
               <li key={i.num}>
                 <a
                   href={i.href}
-                  className="group flex items-center justify-between gap-4 border-t border-primary py-4 text-md font-semibold text-primary outline-brand focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="group flex items-center justify-between gap-4 border-t border-primary py-4 text-ui text-primary outline-brand focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs font-normal text-quaternary">{i.num}</span>
-                    <span className="decoration-brand-500 decoration-2 underline-offset-4 group-hover:underline">{i.label}</span>
+                    <span className="font-mono text-meta text-quaternary">{i.num}</span>
+                    <span className="decoration-accent decoration-2 underline-offset-4 group-hover:underline">{i.label}</span>
                   </span>
                   <ArrowDown
                     aria-hidden

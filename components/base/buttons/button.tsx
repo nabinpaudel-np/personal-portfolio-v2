@@ -23,7 +23,7 @@ export const styles = sortCx({
     sizes: {
         xs: {
             root: [
-                "gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold before:rounded-[3px] data-icon-only:p-2",
+                "gap-1 rounded-lg px-2.5 py-1.5 text-ui before:rounded-[3px] data-icon-only:p-2",
                 "in-data-input-wrapper:px-3.5 in-data-input-wrapper:py-2.5 in-data-input-wrapper:data-icon-only:p-2.5",
                 "*:data-icon:size-4 *:data-icon:stroke-[2.25px]",
             ].join(" "),
@@ -31,62 +31,72 @@ export const styles = sortCx({
         },
         sm: {
             root: [
-                "gap-1 rounded-lg px-3 py-2 text-sm font-semibold before:rounded-[3px] data-icon-only:p-2",
+                "gap-1 rounded-lg px-3 py-2 text-ui before:rounded-[3px] data-icon-only:p-2",
                 "in-data-input-wrapper:px-3.5 in-data-input-wrapper:py-2.5 in-data-input-wrapper:data-icon-only:p-2.5",
             ].join(" "),
             linkRoot: "gap-1 *:data-text:underline-offset-3",
         },
         md: {
             root: [
-                "gap-1 rounded-lg px-3.5 py-2.5 text-sm font-semibold before:rounded-[3px] data-icon-only:p-2.5",
+                "gap-1 rounded-lg px-3.5 py-2.5 text-ui before:rounded-[3px] data-icon-only:p-2.5",
                 "in-data-input-wrapper:gap-1.5 in-data-input-wrapper:px-4 in-data-input-wrapper:text-md in-data-input-wrapper:data-icon-only:p-3",
             ].join(" "),
             linkRoot: "gap-1 *:data-text:underline-offset-4",
         },
         lg: {
-            root: "gap-1.5 rounded-lg px-4 py-2.5 text-md font-semibold before:rounded-[3px] data-icon-only:p-3",
+            root: "gap-1.5 rounded-lg px-4 py-2.5 text-ui before:rounded-[3px] data-icon-only:p-3",
             linkRoot: "gap-1.5 *:data-text:underline-offset-4",
         },
         xl: {
-            root: "gap-1.5 rounded-lg px-4.5 py-3 text-md font-semibold before:rounded-[3px] data-icon-only:p-3.5",
+            root: "gap-1.5 rounded-lg px-4.5 py-3 text-ui before:rounded-[3px] data-icon-only:p-3.5",
             linkRoot: "gap-1.5 *:data-text:underline-offset-4",
         },
     },
 
     colors: {
-        // Site customization: primary actions are black; orange is reserved for the `brand` accent.
+        // Site customization. Borders are the exception (docs/design-system.md → Buttons): buttons rely on fill
+        // contrast, a soft shadow and the hover state. Only `secondary` (an outline beside a primary) and
+        // `secondary-inverse` (glass over a photo) draw an edge.
+        // Primary actions are the aqua accent with dark text (white on aqua fails contrast).
         primary: {
             root: [
-                "bg-primary-solid text-white shadow-xs-skeuomorphic ring-1 ring-transparent ring-inset hover:bg-brand-500 hover:text-neutral-950 data-loading:bg-neutral-800",
-                // Inner border gradient
-                "before:absolute before:inset-px before:border before:border-white/12 before:mask-b-from-0%",
-                // Icon styles
-                "*:data-icon:text-white/60 hover:*:data-icon:text-neutral-950",
+                "bg-accent text-on-accent shadow-xs hover:bg-accent-hover data-loading:bg-accent-hover",
+                "*:data-icon:text-on-accent/70 hover:*:data-icon:text-on-accent",
             ].join(" "),
         },
-        // Site customization: orange surface with near-black text (white on #FF6B35 fails contrast).
+        // Same as primary; kept so existing `color="brand"` call sites keep working.
         brand: {
             root: [
-                "bg-brand-500 text-neutral-950 shadow-xs-skeuomorphic ring-1 ring-transparent ring-inset hover:bg-brand-400 data-loading:bg-brand-400",
-                "*:data-icon:text-neutral-950/70 hover:*:data-icon:text-neutral-950",
+                "bg-accent text-on-accent shadow-xs hover:bg-accent-hover data-loading:bg-accent-hover",
+                "*:data-icon:text-on-accent/70 hover:*:data-icon:text-on-accent",
             ].join(" "),
         },
-        // Site customization: for use on dark (neutral-950 / video) backgrounds.
+        // Site customization: light button for photo / video backgrounds (currently unused).
         white: {
             root: [
-                "bg-white text-neutral-950 shadow-xs ring-1 ring-transparent ring-inset hover:bg-neutral-100 data-loading:bg-neutral-100",
+                "bg-white text-neutral-950 shadow-xs hover:bg-neutral-100 data-loading:bg-neutral-100",
                 "*:data-icon:text-neutral-500 hover:*:data-icon:text-neutral-700",
             ].join(" "),
         },
+        // Site customization: near-black solid for the aqua bands (FinalCTA, WorkBottomCTA). Same in both themes;
+        // the fill contrast against aqua defines the edge, so no border.
+        dark: {
+            root: [
+                "bg-neutral-950 text-white shadow-xs hover:bg-neutral-800 data-loading:bg-neutral-800",
+                "*:data-icon:text-white/70 hover:*:data-icon:text-white",
+            ].join(" "),
+        },
+        // Glass over a photo or video, usually beside a primary: keeps a light edge so it doesn't blur into the image.
         "secondary-inverse": {
             root: [
                 "bg-white/10 text-white ring-1 ring-white/25 ring-inset backdrop-blur-sm hover:bg-white/20 data-loading:bg-white/20",
                 "*:data-icon:text-white/70 hover:*:data-icon:text-white",
             ].join(" "),
         },
+        // Outline: only beside a primary button, where the edge separates it without competing.
         secondary: {
             root: [
-                "bg-primary text-secondary shadow-xs-skeuomorphic ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-secondary_hover data-loading:bg-primary_hover",
+                "bg-transparent text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover hover:text-secondary_hover data-loading:bg-primary_hover",
                 // Icon styles
                 "*:data-icon:text-fg-quaternary hover:*:data-icon:text-fg-quaternary_hover",
             ].join(" "),

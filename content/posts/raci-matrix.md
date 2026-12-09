@@ -1,6 +1,7 @@
 ---
 slug: raci-matrix
 title: "The RACI Matrix: A Practical Guide to Clear Roles on Any Project"
+headline: "The *RACI Matrix*: A Practical Guide to Clear Roles on Any Project"
 category: Project Management
 date: "2023-11-22"
 readTime: "5 min"

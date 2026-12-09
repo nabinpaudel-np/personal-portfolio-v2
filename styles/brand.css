@@ -3,34 +3,115 @@
  *
  * theme.css stays untouched so `npx untitledui upgrade` keeps working; this file
  * only overrides the tokens that make the site ours:
- *   - Brand scale anchored on #FF6B35 (= brand-500).
- *   - Archivo Variable (wght 100–900, wdth 62–125%) / JetBrains Mono Variable.
+ *   - Dark by default; the header toggle (components/layout/ThemeToggle.tsx) switches to light.
+ *     <html class="dark-mode"> flips Untitled's semantic tokens; without it they're light.
+ *   - Neutral scale = obsidian / slate, so the semantic tokens land on the palette:
+ *       dark:  bg-primary #0B0F17 (neutral-950) · bg-secondary #151C28 (neutral-900, surfaces)
+ *              border-secondary #263142 (neutral-800) · text-primary #F1F5F9 (neutral-100)
+ *              text-tertiary / quaternary #94A3B8 (neutral-400)
+ *       light: bg-primary white · bg-secondary #F8FAFC · text-primary #151C28 · text-tertiary #475569
+ *   - Brand scale = Aqua Splash, anchored on #78C2C4 (brand-500); hover #9AD6D8 (brand-400).
+ *   - Plus Jakarta Sans (headings, brand) / Inter (body, UI, mockups) / JetBrains Mono (captions, IDs, dates).
  *   - Editorial radius scale: near-square corners everywhere.
  *
  * Usage rules (see docs/design-system.md):
- *   - Primary actions are black (bg-primary-solid). Orange is the accent.
- *   - Orange as a surface (brand-500) always carries neutral-950 text — white on
- *     #FF6B35 is 2.8:1 and fails WCAG.
- *   - Orange as text on light surfaces uses text-brand-secondary (brand-700, 5.2:1).
+ *   - Aqua is the 10% accent: primary CTAs, KPI numbers, active nav, focus rings.
+ *   - Aqua surfaces (brand-500) always carry neutral-950 text — never white — in both modes.
+ *   - Aqua text (text-accent) deepens to brand-800 in light mode: brand-500 on white is only 2:1.
  */
 
 @theme {
-    --font-body: "Archivo Variable", "Archivo", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --font-display: "Archivo Variable", "Archivo", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --color-brand-25: #fff9f5;
-    --color-brand-50: #fff2eb;
-    --color-brand-100: #ffe2d3;
-    --color-brand-200: #ffc6a8;
-    --color-brand-300: #ffa275;
-    --color-brand-400: #ff8452;
-    --color-brand-500: #ff6b35;
-    --color-brand-600: #e8551f;
-    --color-brand-700: #c2410c;
-    --color-brand-800: #9a3412;
-    --color-brand-900: #7c2d12;
-    --color-brand-950: #431407;
+    /* Type scale: one token per role (docs/design-system.md → Typography). Each sets size, line
+       height, letter spacing and weight together; fluid sizes clamp from the phone to the desktop
+       value. Use these, not raw sizes. New names must also be listed in utils/cx.ts.
+         text-hero     H1 on Home and page titles          36 → 60px  700  1.1   -0.03em
+         text-h2       section titles                      28 → 40px  700  1.2   -0.02em
+         text-h3       card / block titles                 20 → 24px  600  1.3   -0.01em
+         text-h4       subheadings                         16 → 18px  600  1.4
+         text-body-lg  hero subtitle, lead paragraphs      16 → 18px  400  1.6
+         text-body     paragraphs                              16px   400  1.6
+         text-ui       nav, buttons, tabs, inputs          14 → 15px  500  1.4
+         text-meta     IDs, dates, tags, captions              12px   500  1.4   +0.02em  (the floor) */
+    --text-hero: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+    --text-hero--line-height: 1.1;
+    --text-hero--letter-spacing: -0.03em;
+    --text-hero--font-weight: 700;
+    --text-h2: clamp(1.75rem, 2.5vw + 1rem, 2.5rem);
+    --text-h2--line-height: 1.2;
+    --text-h2--letter-spacing: -0.02em;
+    --text-h2--font-weight: 700;
+    --text-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+    --text-h3--line-height: 1.3;
+    --text-h3--letter-spacing: -0.01em;
+    --text-h3--font-weight: 600;
+    --text-h4: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+    --text-h4--line-height: 1.4;
+    --text-h4--letter-spacing: 0em;
+    --text-h4--font-weight: 600;
+    --text-body-lg: clamp(1rem, 0.5vw + 0.875rem, 1.125rem);
+    --text-body-lg--line-height: 1.6;
+    --text-body-lg--letter-spacing: 0em;
+    --text-body-lg--font-weight: 400;
+    --text-body: 1rem;
+    --text-body--line-height: 1.6;
+    --text-body--letter-spacing: 0em;
+    --text-body--font-weight: 400;
+    --text-ui: clamp(0.875rem, 0.2vw + 0.8rem, 0.9375rem);
+    --text-ui--line-height: 1.4;
+    --text-ui--letter-spacing: 0em;
+    --text-ui--font-weight: 500;
+    --text-meta: 0.75rem;
+    --text-meta--line-height: 1.4;
+    --text-meta--letter-spacing: 0.02em;
+    --text-meta--font-weight: 500;
+
+    /* Obsidian / slate. 950 = page, 900 = surface, 800 = subtle border. */
+    --color-neutral-50: #f8fafc;
+    --color-neutral-100: #f1f5f9;
+    --color-neutral-200: #e2e8f0;
+    --color-neutral-300: #cbd5e1;
+    --color-neutral-400: #94a3b8;
+    --color-neutral-500: #64748b;
+    --color-neutral-600: #475569;
+    --color-neutral-700: #334155;
+    --color-neutral-800: #263142;
+    --color-neutral-900: #151c28;
+    --color-neutral-950: #0b0f17;
+
+    /* Aqua Splash. 500 = accent, 400 = hover, 800 = deep teal. */
+    --color-brand-25: #f4fbfb;
+    --color-brand-50: #e8f6f6;
+    --color-brand-100: #d3eeee;
+    --color-brand-200: #b8e3e4;
+    --color-brand-300: #a9ddde;
+    --color-brand-400: #9ad6d8;
+    --color-brand-500: #78c2c4;
+    --color-brand-600: #5aaaac;
+    --color-brand-700: #448d8f;
+    --color-brand-800: #2f6b6d;
+    --color-brand-900: #224e50;
+    --color-brand-950: #133133;
+
+    /* Site colour roles — components use these (and Untitled's semantic tokens:
+       bg-primary/secondary/tertiary, text-primary…quaternary, border-primary/secondary),
+       never the raw scales or hex values. Light values here; dark ones in .dark-mode below.
+         accent        aqua surfaces, bullets, rules, underlines (bg-accent, border-accent…)
+         text-accent   aqua text and underlines: KPI numbers, accent words, `decoration-accent`
+                       (`text-accent` and `decoration-accent` read this, not --color-accent)
+         accent-hover  hover state of an aqua surface
+         accent-muted  quiet aqua surface that carries text-primary (pale in light, deep teal in dark)
+         on-accent     text and icons on an aqua surface */
+    --color-accent: var(--color-brand-500);
+    --color-text-accent: var(--color-brand-800);
+    --text-color-accent: var(--color-text-accent);
+    --text-decoration-color-accent: var(--color-text-accent);
+    --color-accent-hover: var(--color-brand-600);
+    --color-accent-muted: var(--color-brand-200);
+    --color-on-accent: var(--color-neutral-950);
 
     /* Editorial radius scale — overrides Untitled's rounder defaults so kit
        components (inputs, selects, buttons) read square and print-like. */
@@ -41,4 +122,25 @@
     --radius-xl: 4px;
     --radius-2xl: 6px;
     --radius-3xl: 8px;
+}
+
+/* Dark-mode overrides (same layer as theme.css's .dark-mode, later wins): the site roles, plus
+   Untitled's brand tokens, which its dark mode turns grey — we keep them aqua. */
+@layer base {
+    .dark-mode {
+        color-scheme: dark;
+        --color-text-accent: var(--color-brand-500);
+        --color-accent-hover: var(--color-brand-400);
+        --color-accent-muted: var(--color-brand-800);
+        --color-text-primary: var(--color-neutral-100);
+        --color-text-brand-primary: var(--color-brand-400);
+        --color-text-brand-secondary: var(--color-brand-500);
+        --color-text-brand-tertiary: var(--color-brand-500);
+        --color-border-brand: var(--color-brand-500);
+        --color-fg-brand-primary: var(--color-brand-500);
+        --color-fg-brand-secondary: var(--color-brand-500);
+        --color-bg-brand-solid: var(--color-brand-500);
+        --color-bg-brand-solid_hover: var(--color-brand-400);
+        --color-focus-ring: var(--color-brand-500);
+    }
 }

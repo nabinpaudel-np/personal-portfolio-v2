@@ -38,7 +38,7 @@ export default function WebpointCase() {
       ]}
     >
       <figure>
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl bg-neutral-100">
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl bg-secondary">
           <Image
             alt="Candid photo of a technical project manager leading a sprint planning whiteboard session with distributed engineering diagrams, system architecture wireframes, and JIRA board metrics"
             className="object-cover"
@@ -47,7 +47,7 @@ export default function WebpointCase() {
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>
-        <figcaption className="mt-3 font-mono text-xs text-quaternary">Distributed sprint operations</figcaption>
+        <figcaption className="mt-3 font-mono text-meta text-quaternary">Distributed sprint operations</figcaption>
       </figure>
 
       <div className="grid grid-cols-1 border-t border-primary md:grid-cols-2">
@@ -56,9 +56,9 @@ export default function WebpointCase() {
             key={b.title}
             className={`py-6 ${i === 1 ? "border-t border-secondary md:border-t-0 md:border-l md:pl-6" : "md:pr-6"}`}
           >
-            <p className="font-mono text-xs text-quaternary">{b.kicker}</p>
-            <h3 className="mt-3 text-xl font-semibold tracking-display text-primary">{b.title}</h3>
-            <p className="mt-2 text-md text-tertiary">{b.body}</p>
+            <p className="font-mono text-meta text-quaternary">{b.kicker}</p>
+            <h3 className="mt-3 text-h3 text-primary">{b.title}</h3>
+            <p className="mt-2 text-body text-tertiary">{b.body}</p>
           </div>
         ))}
       </div>

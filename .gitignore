@@ -38,3 +38,13 @@ next-env.d.ts
 /AGENTS.md
 /CLAUDE.md
 
+
+# Chrome extension packages (build with the zip command in extensions/README.md)
+/extensions/*.zip
+/extensions/store/.work/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local Claude Code settings
+/.claude/settings.local.json

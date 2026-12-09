@@ -10,10 +10,10 @@ export default function NextReads({ posts }: { posts: PostMeta[] }) {
     <section className="py-16 md:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="text-display-md font-bold tracking-display text-primary md:text-display-xl">Keep reading</h2>
+          <h2 className="text-h2 text-primary">Keep reading</h2>
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-1 text-md font-semibold text-primary underline decoration-neutral-300 underline-offset-4 outline-brand hover:decoration-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="inline-flex items-center gap-1 text-ui text-primary underline decoration-border-primary underline-offset-4 outline-brand hover:decoration-fg-primary focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             All posts
             <ArrowRight className="size-4" aria-hidden />

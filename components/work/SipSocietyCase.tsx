@@ -36,22 +36,22 @@ export default function SipSocietyCase() {
 
         <div className="mt-10 grid grid-cols-1 items-start gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <p className="text-lg text-pretty text-tertiary">
+            <p className="text-body-lg max-w-[65ch] text-pretty text-tertiary">
               A physical coworking café and creative sanctuary built for builders, designers, remote engineers, and
               operators in Nepal. I built this venture from an empty shell into a profitable, self-sustaining physical
               destination.
             </p>
 
-            <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-              <span aria-hidden className="size-2 bg-brand-500" />
+            <p className="mt-6 inline-flex items-center gap-2 text-ui text-primary">
+              <span aria-hidden className="size-2 bg-accent" />
               Active & profitable
             </p>
 
             <dl className="mt-8 border-t border-primary">
               {NOTES.map((n) => (
                 <div key={n.label} className="border-b border-secondary py-5">
-                  <dt className="text-md font-semibold text-primary">{n.label}</dt>
-                  <dd className="mt-1.5 text-md text-tertiary">{n.body}</dd>
+                  <dt className="font-display text-h4 text-primary">{n.label}</dt>
+                  <dd className="mt-1.5 text-body text-tertiary">{n.body}</dd>
                 </div>
               ))}
             </dl>
@@ -59,7 +59,7 @@ export default function SipSocietyCase() {
 
           <div className="flex flex-col gap-10 lg:col-span-6">
             <figure>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-neutral-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-secondary">
                 <Image
                   alt="Coworking café interior with warm concrete, natural oak tables, specialty coffee brewing gear, and minimalist lighting"
                   className="object-cover"
@@ -68,7 +68,7 @@ export default function SipSocietyCase() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
-              <figcaption className="mt-3 font-mono text-xs text-quaternary">Kathmandu space</figcaption>
+              <figcaption className="mt-3 font-mono text-meta text-quaternary">Kathmandu space</figcaption>
             </figure>
 
             <dl className="grid grid-cols-1 border-t border-primary sm:grid-cols-2">
@@ -77,10 +77,10 @@ export default function SipSocietyCase() {
                   key={s.label}
                   className={`py-5 ${i === 1 ? "border-t border-secondary sm:border-t-0 sm:border-l sm:pl-6" : "sm:pr-6"}`}
                 >
-                  <dt className="font-mono text-xs text-quaternary">{s.label}</dt>
+                  <dt className="font-mono text-meta text-quaternary">{s.label}</dt>
                   <dd className="mt-3">
-                    <span className="block text-display-xs font-bold tracking-display text-primary">{s.value}</span>
-                    <span className="mt-2 block text-sm text-tertiary">{s.sub}</span>
+                    <span className="block font-display text-h3 tabular-nums text-primary">{s.value}</span>
+                    <span className="mt-2 block text-body text-tertiary">{s.sub}</span>
                   </dd>
                 </div>
               ))}

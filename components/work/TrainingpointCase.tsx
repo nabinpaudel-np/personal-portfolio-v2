@@ -43,21 +43,21 @@ export default function TrainingpointCase() {
 
         <div className="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-8 lg:col-span-5">
-            <p className="text-lg text-pretty text-tertiary">
+            <p className="text-body-lg max-w-[65ch] text-pretty text-tertiary">
               Built and operated an education and technology training enterprise from ground zero. Rather than staying
               insulated within one functional box, the role required architecting the commercial engine, designing
               curricula, closing cohorts, and managing day-to-day unit economics.
             </p>
 
-            <figure className="bg-neutral-950 p-6 text-white md:p-8">
-              <figcaption className="font-mono text-xs text-brand-500">Co-founder principle</figcaption>
-              <blockquote className="mt-4 text-lg text-pretty md:text-xl">
+            <figure className="bg-secondary p-6 text-primary md:p-8">
+              <figcaption className="font-mono text-meta text-accent">Co-founder principle</figcaption>
+              <blockquote className="mt-4 max-w-[65ch] text-body-lg text-pretty">
                 &ldquo;When you build a business, you don&apos;t pick one task. You build the course, write the ad copy,
                 sell the seats, setup the desks, and deliver the lectures.&rdquo;
               </blockquote>
             </figure>
 
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl bg-neutral-100">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl bg-secondary">
               <Image
                 alt="Close-up of a classroom discussion led by an instructor with notes and an architectural diagram on screen"
                 className="object-cover"
@@ -75,11 +75,11 @@ export default function TrainingpointCase() {
                 className={`flex flex-col justify-between border-b border-secondary py-6 ${i % 2 === 1 ? "sm:border-l sm:pl-6" : "sm:pr-6"}`}
               >
                 <div>
-                  <span className="font-mono text-xs text-quaternary">{num}</span>
-                  <h3 className="mt-3 text-xl font-semibold tracking-display text-primary">{title}</h3>
-                  <p className="mt-2 text-md text-tertiary">{body}</p>
+                  <span className="font-mono text-meta text-quaternary">{num}</span>
+                  <h3 className="mt-3 text-h3 text-primary">{title}</h3>
+                  <p className="mt-2 text-body text-tertiary">{body}</p>
                 </div>
-                <p className="mt-5 text-sm text-quaternary">{foot}</p>
+                <p className="mt-5 text-body text-quaternary">{foot}</p>
               </li>
             ))}
           </ul>

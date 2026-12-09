@@ -1,6 +1,7 @@
 ---
 slug: how-to-center-a-div
 title: "How to Center a Div in CSS: Three Methods That Actually Work"
+headline: "How to *Center a Div* in CSS: Three Methods That Actually Work"
 category: Web Development
 date: "2023-11-21"
 readTime: "4 min"

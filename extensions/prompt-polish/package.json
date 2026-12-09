@@ -1,0 +1,44 @@
+{
+  "name": "prompt-polish",
+  "description": "Prompt Polish & Token Saver: a Chrome extension that structures short prompts and trims long ones on AI chat sites, without a server.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "test": "vitest run",
+    "harness": "vite --config harness/vite.config.ts",
+    "images": "python3 harness/make-images.py",
+    "store-images": "python3 harness/make-images.py store",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^4.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@lexical/rich-text": "^0.54.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "lexical": "^0.54.0",
+    "prosemirror-commands": "^1.7.1",
+    "prosemirror-history": "^1.4.1",
+    "prosemirror-keymap": "^1.2.3",
+    "prosemirror-model": "^1.25.4",
+    "prosemirror-schema-basic": "^1.2.4",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.3",
+    "quill": "^2.0.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

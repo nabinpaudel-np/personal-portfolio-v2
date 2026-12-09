@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  A made-up AI chat page with the real pill on it, for the site's and the store's images (make-images.py).
+  ?scene=menu (the mode menu open over a rough prompt), polished (just after Polish), essay (a student's essay
+  brief, scrolled to the slots to fill in) or compress (a long prompt).
+  Not modeled on any one site: the pill sees an ordinary textarea, as on DeepSeek.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prompt Polish showcase</title>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      /* A fixed size, the size of the image: headless Chrome resizes the viewport just before its screenshot,
+         and a layout that followed it would move the composer out from under the pill. */
+      html, body { width: 740px; height: 503px; overflow: hidden; }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #1b1f27;
+        color: #e5e7eb;
+        font: 400 14px/1.6 "Inter", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* The browser around the page. */
+      .bar { flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: #11151c; border-bottom: 1px solid #262c37; }
+      .bar i { width: 11px; height: 11px; border-radius: 50%; background: #343b48; }
+      .url { flex: 1; max-width: 320px; margin-left: 16px; padding: 6px 14px; border-radius: 999px; background: #1b1f27; font: 500 12px/1 "JetBrains Mono", monospace; color: #8b94a3; }
+      .ext { margin-left: auto; width: 26px; height: 26px; padding: 4px; border-radius: 6px; background: #262c37; }
+
+      /* The chat. */
+      .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; width: 600px; margin: 0 auto; padding: 20px 0 24px; }
+      /* A long prompt pushes the conversation up: let it fade out under the browser bar, as it scrolls away. */
+      .chat { overflow: hidden; mask-image: linear-gradient(to bottom, transparent, #000 56px); }
+      .msg-user { align-self: flex-end; max-width: 70%; padding: 10px 14px; border-radius: 16px; background: #2b313c; }
+      .msg-ai { color: #c9ced6; }
+      .composer { position: relative; margin-top: 40px; /* room for the pill above it */ padding: 14px 16px 12px; border: 1px solid #343b48; border-radius: 22px; background: #232833; }
+      textarea {
+        display: block; width: 100%; min-height: 24px; max-height: 300px; resize: none; border: 0; outline: 0;
+        background: transparent; color: #f3f4f6; font: inherit; field-sizing: content;
+      }
+      textarea::placeholder { color: #7c8594; }
+      .tools { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+      .plus, .send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
+      .plus { border: 1px solid #343b48; color: #9aa3b2; }
+      .send { background: #f3f4f6; color: #11151c; }
+      .send:disabled { background: #3a414d; color: #7c8594; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <i></i><i></i><i></i>
+      <span class="url">chat.example</span>
+      <img class="ext" src="/icon/32.png" alt="" />
+    </div>
+    <div id="root" class="chat"></div>
+    <script type="module" src="./showcase.tsx"></script>
+  </body>
+</html>

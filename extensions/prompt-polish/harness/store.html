@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  The Chrome Web Store images: ?shot= frames a showcase scene or the popup with a short caption, at the store's
+  exact size (the shots are listed in store.ts). make-images.py store renders each at 2x and scales it down.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prompt Polish store images</title>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      /* The icon's colors (extensions/make-icons.py): ink, aqua and coral. */
+      html, body { overflow: hidden; }
+      body {
+        position: relative;
+        background:
+          radial-gradient(ellipse 60% 70% at 50% -10%, rgb(120 194 196 / 0.18), transparent 70%),
+          radial-gradient(ellipse 40% 50% at 100% 110%, rgb(255 107 91 / 0.10), transparent 70%),
+          #121823;
+        color: #f1f5f9;
+        font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+      p { color: #a3adbd; line-height: 1.4; }
+      .logo { display: none; border-radius: 22%; box-shadow: 0 0 0 1px #2a3242, 0 12px 32px rgb(0 0 0 / 0.45); }
+
+      .frame { position: absolute; overflow: hidden; box-shadow: 0 0 0 1px #2a3242, 0 28px 70px rgb(0 0 0 / 0.55); }
+      iframe { display: block; border: 0; transform-origin: 0 0; }
+
+      /* Screenshots: the caption above a chat scene. */
+      [data-layout="top"] .caption { position: absolute; inset: 50px 0 auto; text-align: center; }
+      [data-layout="top"] h1 { font-size: 50px; }
+      [data-layout="top"] p { margin-top: 14px; font-size: 25px; }
+      [data-layout="top"] .frame { border-radius: 16px; }
+
+      /* The popup beside its caption. */
+      [data-layout="side"] .caption { position: absolute; left: 130px; top: 50%; width: 540px; transform: translateY(-50%); }
+      [data-layout="side"] h1 { font-size: 58px; }
+      [data-layout="side"] p { margin-top: 20px; font-size: 27px; }
+      [data-layout="side"] .frame { border-radius: 18px; }
+
+      /* Small promo tile: the icon and the name. */
+      [data-layout="tile"] .caption { position: absolute; inset: 0; display: flex; align-items: center; gap: 26px; padding: 0 36px; }
+      [data-layout="tile"] .logo { display: block; width: 116px; height: 116px; flex: none; }
+      [data-layout="tile"] h1 { font-size: 38px; }
+      [data-layout="tile"] p { margin-top: 6px; font-size: 22px; font-weight: 500; color: #78c2c4; }
+
+      /* Marquee: the icon and the name on the left, the pill's menu on the right. */
+      [data-layout="marquee"] .caption { position: absolute; left: 90px; top: 50%; display: flex; align-items: center; gap: 30px; transform: translateY(-50%); }
+      [data-layout="marquee"] .logo { display: block; width: 128px; height: 128px; flex: none; }
+      [data-layout="marquee"] h1 { font-size: 56px; }
+      [data-layout="marquee"] p { margin-top: 10px; font-size: 32px; font-weight: 500; color: #78c2c4; }
+      [data-layout="marquee"] .frame { border-radius: 14px; }
+    </style>
+  </head>
+  <body>
+    <header class="caption">
+      <img class="logo" id="logo" src="/store-icon.png" alt="" />
+      <div>
+        <h1 id="title"></h1>
+        <p id="sub"></p>
+      </div>
+    </header>
+    <div class="frame" id="frame"><iframe id="page" title="Prompt Polish" scrolling="no"></iframe></div>
+    <script type="module" src="./store.ts"></script>
+  </body>
+</html>

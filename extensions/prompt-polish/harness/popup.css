@@ -1,0 +1,3 @@
+/* The popup's stylesheet, plus the extension's source for Tailwind to scan (the harness root is harness/). */
+@import "../src/entrypoints/popup/style.css";
+@source "../src";

@@ -1,15 +1,21 @@
 # Chrome extensions
 
-Two small Chrome extensions, built to the site's look (same colors, fonts and dark/light behavior):
+Three small Chrome extensions, built to the site's look (same colors, fonts and dark/light behavior):
 
 | Folder               | What it does                                                                 | Shortcut      |
 | -------------------- | ---------------------------------------------------------------------------- | ------------- |
 | `color-picker/`      | Pick any color on a page with a zoomed loupe; copy it as HEX, RGB or HSL.     | `Alt+Shift+C` |
 | `character-counter/` | Hover over any element to count its characters, words, sentences and more. | `Alt+Shift+K` |
+| `prompt-polish/`     | On AI chat sites, polish rough prompts into structured ones and trim filler.  | `Alt+P`, `Alt+C` |
 
-Both are Manifest V3, plain JavaScript (no build step) and need no host permissions: they only run on a tab
-when you click the toolbar button, press the shortcut or use the right-click menu (`activeTab`). Nothing is
-sent anywhere. Each folder's `README.md` has its Chrome Web Store listing text and permission notes.
+The color picker and character counter are Manifest V3, plain JavaScript (no build step) and need no host
+permissions: they only run on a tab when you click the toolbar button, press the shortcut or use the right-click
+menu (`activeTab`). Nothing is sent anywhere. Each folder's `README.md` has its Chrome Web Store listing text and
+permission notes.
+
+**Prompt Polish** is different: it's built with WXT (TypeScript, React, Tailwind), runs on five AI chat sites
+and has its own build, tests and test harness. Everything about it, including its store listing, is in
+`prompt-polish/README.md`; the steps below are for the other two.
 
 ## Try one locally
 

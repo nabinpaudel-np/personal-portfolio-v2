@@ -1,5 +1,5 @@
 """
-Draws the toolbar and store icons for both extensions (needs Pillow: pip install pillow).
+Draws the toolbar and store icons for the extensions (needs Pillow: pip install pillow).
 
     python3 extensions/make-icons.py
 
@@ -9,6 +9,7 @@ almost the full square so they read at 16px.
 """
 
 import colorsys
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -104,13 +105,58 @@ def character_counter(pad):
     return image
 
 
+def sparkle(draw, center, radius, fill, k=3.2, steps=360):
+    """A four-pointed sparkle: a curve that pinches in between its points (k=2 would be a plain diamond)."""
+    cx, cy = center
+    points = []
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        c, s = math.cos(t), math.sin(t)
+        points.append((cx + radius * math.copysign(abs(c) ** k, c), cy + radius * math.copysign(abs(s) ** k, s)))
+    draw.polygon(points, fill=fill)
+
+
+def prompt_polish(pad):
+    """Dark tile with a prompt bubble (two lines of text) and a sparkle on its corner: polish this prompt.
+    The sparkles get a dark outline so they stand apart from the bubble they overlap."""
+    image = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    tile(draw, pad, INK)
+    inner = CANVAS - 2 * pad
+    u = inner / 100
+
+    def at(x, y):
+        return pad + x * u, pad + y * u
+
+    draw.rounded_rectangle((*at(13, 27), *at(73, 71)), radius=13 * u, fill=PAPER)  # bubble
+    draw.polygon([at(22, 66), at(20, 85), at(38, 69)], fill=PAPER)  # its tail
+    bar = 7.5 * u
+    for y, length in ((40, 38), (53, 24)):
+        x0, y0 = at(24, y)
+        draw.rounded_rectangle((x0, y0, x0 + length * u, y0 + bar), radius=bar / 2, fill=INK)
+
+    sparkle(draw, at(70, 30), 29 * u, INK, k=2.6)  # outline
+    sparkle(draw, at(70, 30), 23 * u, AQUA)
+    sparkle(draw, at(85, 60), 14 * u, INK, k=2.6)
+    sparkle(draw, at(85, 60), 10 * u, CORAL)
+    return image
+
+
+# Where each extension keeps its icons. Prompt Polish is a WXT project: WXT reads public/icon/<size>.png.
+ICONS = (
+    ("color-picker", color_picker, "icons", "icon-{size}.png"),
+    ("character-counter", character_counter, "icons", "icon-{size}.png"),
+    ("prompt-polish", prompt_polish, "public/icon", "{size}.png"),
+)
+
+
 def main():
-    for name, draw_icon in (("color-picker", color_picker), ("character-counter", character_counter)):
-        out = HERE / name / "icons"
+    for name, draw_icon, folder, filename in ICONS:
+        out = HERE / name / folder
         out.mkdir(parents=True, exist_ok=True)
         for size, clear in SIZES.items():
             art = draw_icon(round(CANVAS * clear))
-            art.resize((size, size), Image.LANCZOS).save(out / f"icon-{size}.png", optimize=True)
+            art.resize((size, size), Image.LANCZOS).save(out / filename.format(size=size), optimize=True)
         print(f"{name}: {', '.join(str(s) for s in SIZES)}")
 
 

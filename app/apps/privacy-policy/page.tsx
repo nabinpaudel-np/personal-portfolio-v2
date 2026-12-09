@@ -7,7 +7,7 @@ import { LINKEDIN_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How my free tools handle your data: the Handoff Color Picker and Character Counter Chrome extensions and the web tools on this site. Short version: they don't collect it.",
+    "How my free tools handle your data: the Handoff Color Picker, Character Counter and Prompt Polish Chrome extensions and the web tools on this site. Short version: they don't collect it.",
 };
 
 /**
@@ -15,19 +15,20 @@ export const metadata: Metadata = {
  * The Chrome Web Store listings link here. When a tool starts handling data differently, update the
  * matching section and UPDATED before that version ships.
  */
-const UPDATED = { iso: "2026-12-09", label: "December 9, 2026" };
+const UPDATED = { iso: "2026-12-10", label: "December 10, 2026" };
 
 const SUMMARY = [
   { dt: "Personal data collected", dd: "None" },
   { dt: "Sold or shared", dd: "Never" },
   { dt: "Analytics, ads, tracking", dd: "None" },
-  { dt: "Where your data stays", dd: "On your device" },
+  { dt: "Where your data stays", dd: "On your device, unless you add your own AI key" },
 ];
 
 const SECTIONS = [
   { id: "scope", title: "What this covers" },
   { id: "handoff-color-picker", title: "Handoff Color Picker" },
   { id: "character-counter", title: "Character Counter" },
+  { id: "prompt-polish", title: "Prompt Polish & Token Saver" },
   { id: "web-tools", title: "Web tools on this site" },
   { id: "what-i-never-do", title: "What I never do" },
   { id: "changes", title: "Changes to this policy" },
@@ -122,8 +123,8 @@ export default function PrivacyPolicyPage() {
               <p>This policy covers the free tools I build and publish:</p>
               <ul>
                 <li>
-                  the <strong>Handoff Color Picker</strong> and <strong>Character Counter</strong> extensions for
-                  Google Chrome
+                  the <strong>Handoff Color Picker</strong>, <strong>Character Counter</strong> and{" "}
+                  <strong>Prompt Polish &amp; Token Saver</strong> extensions for Google Chrome
                 </li>
                 <li>
                   the web tools at{" "}
@@ -135,8 +136,10 @@ export default function PrivacyPolicyPage() {
               </ul>
               <p>
                 I’m Nabin Paudel, and I make and maintain these tools myself. None of them have accounts, analytics,
-                advertising or tracking, and none of them send what you do with them to me or to anyone else. The
-                sections below go through each tool: what it touches on your device, and why.
+                advertising or tracking, and none of them send what you do with them to me. The one tool that can send
+                anything to anyone else is Prompt Polish, and only if you add your own AI provider’s API key; its section
+                explains exactly what goes where. The sections below go through each tool: what it touches on your
+                device, and why.
               </p>
             </Section>
 
@@ -203,6 +206,67 @@ export default function PrivacyPolicyPage() {
               />
             </Section>
 
+            <Section id="prompt-polish">
+              <p>
+                Prompt Polish runs only on five AI chat sites: chatgpt.com, claude.ai, gemini.google.com,
+                www.perplexity.ai and chat.deepseek.com. You can turn it off for any of them in its popup. It doesn’t run
+                on any other site.
+              </p>
+              <ul>
+                <li>
+                  <strong>The prompt you’re writing.</strong> The extension reads the text in the site’s prompt box,
+                  so it can offer Polish or Compress and estimate how many tokens Compress would save. When you click
+                  one of them, it replaces the text in that box with the new version. It doesn’t read your
+                  conversations or the AI’s answers. With the built-in local templates, the default, all of this
+                  happens in your browser: your prompt isn’t saved, and it isn’t sent anywhere.
+                </li>
+                <li>
+                  <strong>Your own API key, if you add one.</strong> This is optional and off until you turn it on. If
+                  you save a Gemini, OpenAI or Anthropic API key in the popup, the key is kept in Chrome’s local
+                  extension storage on your computer. It isn’t synced, and it’s never sent to me. From then on, when
+                  you click Polish, the prompt in the box, along with instructions on how to rewrite it, goes from your
+                  browser straight to the provider you chose, signed with your key, and the rewritten prompt comes back
+                  into the box. There is no server of mine in between, so I never see your key or your prompts. That
+                  provider handles the request under your account and its own privacy policy (
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Google
+                  </a>
+                  ,{" "}
+                  <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    OpenAI
+                  </a>
+                  ,{" "}
+                  <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Anthropic
+                  </a>
+                  ). Compress always runs in your browser, key or no key. Click Remove key in the popup to delete the
+                  key and switch back to local templates.
+                </li>
+                <li>
+                  <strong>Your settings and savings stats.</strong> Which sites it runs on, the polish engine you
+                  chose, and two running totals, tokens saved and prompts polished, are kept in Chrome’s local
+                  extension storage so the popup can show them. The stats are numbers only: none of your prompt text
+                  is kept. Removing the extension deletes all of it.
+                </li>
+                <li>
+                  <strong>Your clipboard.</strong> The extension never reads or writes your clipboard.
+                </li>
+              </ul>
+              <Permissions
+                items={[
+                  {
+                    name: "Site access",
+                    why: "Access to the five chat sites listed above, so it can show its button by the prompt box and replace the prompt when you click it.",
+                  },
+                  { name: "storage", why: "Keeps your settings, your stats and, if you add one, your API key, on your computer." },
+                  {
+                    name: "Optional API access",
+                    why: "Access to one AI provider’s API (generativelanguage.googleapis.com, api.openai.com or api.anthropic.com), asked for only when you save a key for that provider, and given up when you remove the key.",
+                  },
+                ]}
+              />
+            </Section>
+
             <Section id="web-tools">
               <p>
                 The QR code generator, character counter and calculator run entirely in your browser. What you type
@@ -237,7 +301,10 @@ export default function PrivacyPolicyPage() {
                 <li>Sell or transfer anything from these tools to anyone, for any purpose.</li>
                 <li>Use it for anything other than what the tool does for you.</li>
                 <li>Use it to decide creditworthiness or for lending.</li>
-                <li>Run code from outside the extensions: everything they run ships inside them.</li>
+                <li>
+                  Run code from outside the extensions: everything they run ships inside them. (Prompt Polish’s
+                  optional AI provider sends back text, never code.)
+                </li>
               </ul>
               <p>
                 The use of information received from Chrome by these extensions adheres to the{" "}

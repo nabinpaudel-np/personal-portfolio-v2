@@ -61,7 +61,7 @@ export const MINI_APPS = [
  * hidden, so there's never a dead link. Until `storeUrl` is set, its page says "Coming soon".
  */
 export const EXTENSIONS: {
-  slug: "color-picker" | "character-counter";
+  slug: "color-picker" | "character-counter" | "prompt-polish";
   label: string;
   description: string;
   /** Its page on this site, e.g. "/apps/handoff-color-picker"; "" for none. */
@@ -73,6 +73,13 @@ export const EXTENSIONS: {
     label: "Handoff Color Picker",
     description: "Pick any color on a web page with a zoomed loupe and copy it as HEX, RGB or HSL. Keeps your recent picks.",
     page: "/apps/handoff-color-picker",
+    storeUrl: "",
+  },
+  {
+    slug: "prompt-polish",
+    label: "Prompt Polish & Token Saver",
+    description: "Turn rough prompts into clear, structured ones and trim filler from long ones, on ChatGPT, Claude, Gemini, Perplexity and DeepSeek.",
+    page: "/apps/prompt-polish",
     storeUrl: "",
   },
   {

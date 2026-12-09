@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { FC, SVGProps } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, CursorClick02, Dropper, LetterSpacing01, QrCode01 } from "@untitledui/icons";
+import { ArrowUpRight, Calculator, CursorClick02, Dropper, LetterSpacing01, MagicWand02, QrCode01 } from "@untitledui/icons";
 import Container from "@/components/layout/Container";
 import { LISTED_EXTENSIONS, MINI_APPS } from "@/lib/site";
 
@@ -21,6 +21,7 @@ const ICONS: Record<(typeof MINI_APPS)[number]["slug"], Icon> = {
 const EXTENSION_ICONS: Record<(typeof LISTED_EXTENSIONS)[number]["slug"], Icon> = {
   "color-picker": Dropper,
   "character-counter": CursorClick02,
+  "prompt-polish": MagicWand02,
 };
 
 function ToolCard({ href, icon: Icon, label, description, meta, external = false }: {

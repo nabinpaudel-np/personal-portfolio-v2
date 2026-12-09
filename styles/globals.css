@@ -3,6 +3,9 @@
 @import "./brand.css";
 @import "./typography.css";
 
+/* The Chrome extensions have their own builds and styles; keep their class names out of the site's CSS. */
+@source not "../extensions";
+
 @plugin "@tailwindcss/typography";
 @plugin "tailwindcss-react-aria-components";
 @plugin "tailwindcss-animate";

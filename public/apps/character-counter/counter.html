@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Online Character Counter Tool — Nabin Paudel</title>
+    <meta name="description" content="Free online character counter. Count characters, words and sentences as you type, in any language. Your text stays in your browser.">
+    <meta name="author" content="Nabin Paudel">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://paudelnabin.com.np/apps/character-counter/counter.html">
+    <meta name="theme-color" content="#0b0f17">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nabin Paudel">
+    <meta property="og:title" content="Free Online Character Counter Tool">
+    <meta property="og:description" content="Free online character counter. Count characters, words and sentences as you type, in any language. Your text stays in your browser.">
+    <meta property="og:url" content="https://paudelnabin.com.np/apps/character-counter/counter.html">
+    <meta property="og:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@nabinpaudel_">
+    <meta name="twitter:creator" content="@nabinpaudel_">
+    <meta name="twitter:title" content="Free Online Character Counter Tool">
+    <meta name="twitter:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+
+    <!-- Applies a saved light choice before first paint (same key as the site). -->
+    <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark-mode")}catch(e){}</script>
+    <link rel="preload" href="/apps/_shared/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/apps/_shared/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/apps/_shared/apps.css">
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2793638885489532">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2793638885489532" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Character counter",
+      "url": "https://paudelnabin.com.np/apps/character-counter/counter.html",
+      "description": "Free online character counter. Count characters, words and sentences as you type, in any language. Your text stays in your browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nabin Paudel",
+        "url": "https://paudelnabin.com.np/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the character count include spaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Spaces, punctuation and line breaks all count as characters, the same way most platforms count them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are words counted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A word is any group of characters between spaces or line breaks, so “well-known” counts as one word and so does “3.5”."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the sentence count exact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's an estimate. Sentences are counted at full stops, so a question mark or exclamation mark on its own doesn't start a new sentence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in Nepali, Hindi and other languages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, it counts any text you can type. A letter with a vowel sign, like कि, may count as two characters, and so do most emoji, because that's how they're stored. For languages written without spaces, such as Chinese or Japanese, use the character count rather than the word count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my text saved or shared?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's saved in your browser on this device, so it's still there after you close the tab. The counter doesn't send it anywhere. To remove it, clear the box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a length limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There's no set limit. It handles anything from a single line to a long essay."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It's free, with no sign-up."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="/" aria-label="Nabin Paudel — home">NABIN<span>.</span></a>
+            <nav class="nav" aria-label="Primary">
+                <a href="/work">Work</a>
+                <a href="/about">About</a>
+                <a href="/case-studies">Case studies</a>
+                <a href="/blogs">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a class="btn btn-primary btn-sm header-cta" href="https://www.linkedin.com/in/innabinpaudel/" target="_blank" rel="noopener noreferrer">
+                    Let's talk
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container page">
+        <div class="page-head">
+            <h1 class="text-h2">Character <span class="accent">counter</span></h1>
+            <div class="page-intro">
+                <p class="lead">Count characters, words and sentences as you type, in any language. Your text is saved in this browser, so you can pick up where you left off.</p>
+            </div>
+        </div>
+
+        <div class="tool">
+            <div class="panel span-8">
+                <label class="panel-label text-meta" for="textInput">(01) Your text</label>
+                <textarea id="textInput" class="textarea" placeholder="Type or paste something…"></textarea>
+                <p class="hint">Saved in this browser only. Nothing is sent anywhere.</p>
+            </div>
+
+            <section class="panel span-4" aria-labelledby="counts-title">
+                <h2 id="counts-title" class="panel-label text-meta">(02) Counts</h2>
+                <dl class="stats">
+                    <div class="stat">
+                        <dt class="text-meta">Characters</dt>
+                        <dd id="charCount" class="text-h2">0</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="text-meta">Words</dt>
+                        <dd id="wordCount" class="text-h2">0</dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="text-meta">Sentences</dt>
+                        <dd id="sentenceCount" class="text-h2">0</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+        <div class="guide">
+            <section class="guide-section" aria-labelledby="guide-about">
+                <h2 id="guide-about" class="text-h3">About this character counter</h2>
+                <div class="guide-body">
+                    <p>Paste or type your text and the counter shows the number of characters, words and sentences as you go. It's made for the moments when length matters: a post that has to fit a limit, a meta description, a text message, an essay with a word count or a form field that cuts you off.</p>
+                    <p>It works with any language your keyboard can type, including Nepali and Hindi. Your text is saved in this browser, so it's still there if you close the tab, and the counter doesn't send it anywhere.</p>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-how">
+                <h2 id="guide-how" class="text-h3">How to count characters and words</h2>
+                <div class="guide-body">
+                    <ol class="steps">
+                        <li>
+                            <h3 class="text-h4">Add your text</h3>
+                            <p>Type in the box, or paste text from anywhere.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Read the counts</h3>
+                            <p>Characters, words and sentences update with every keystroke.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Edit until it fits</h3>
+                            <p>Trim words or rephrase and watch the count drop.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Clear it when you're done</h3>
+                            <p>Select all (Ctrl+A, or ⌘A on a Mac) and delete.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-table">
+                <h2 id="guide-table" class="text-h3">Common character limits</h2>
+                <div class="guide-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Where</th><th scope="col">Limit</th></tr></thead>
+                            <tbody>
+                                <tr><td>Post on X (Twitter)</td><td>280 characters on a standard account</td></tr>
+                                <tr><td>Text message (SMS)</td><td>160 characters, or 70 if it has emoji or non-Latin letters</td></tr>
+                                <tr><td>Google search title</td><td>About 50–60 characters before it's cut off</td></tr>
+                                <tr><td>Meta description</td><td>About 155–160 characters before it's cut off</td></tr>
+                                <tr><td>YouTube video title</td><td>100 characters</td></tr>
+                                <tr><td>Instagram caption</td><td>2,200 characters</td></tr>
+                                <tr><td>LinkedIn post</td><td>3,000 characters</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="hint table-note">Platforms change their limits from time to time, so check theirs if you're close.</p>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-notes">
+                <h2 id="guide-notes" class="text-h3">How it counts</h2>
+                <div class="guide-body">
+                    <ul class="notes">
+                        <li><strong>Characters:</strong> every letter, number, space, punctuation mark and line break.</li>
+                        <li><strong>Words:</strong> groups of characters separated by spaces or line breaks.</li>
+                        <li><strong>Sentences:</strong> counted at full stops, so treat the number as an estimate.</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-faq">
+                <h2 id="guide-faq" class="text-h3">Frequently asked questions</h2>
+                <div class="guide-body">
+                    <div class="faq">
+                        <details>
+                            <summary><h3 class="text-h4">Does the character count include spaces?</h3></summary>
+                            <p>Yes. Spaces, punctuation and line breaks all count as characters, the same way most platforms count them.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">How are words counted?</h3></summary>
+                            <p>A word is any group of characters between spaces or line breaks, so “well-known” counts as one word and so does “3.5”.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is the sentence count exact?</h3></summary>
+                            <p>It's an estimate. Sentences are counted at full stops, so a question mark or exclamation mark on its own doesn't start a new sentence.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Does it work in Nepali, Hindi and other languages?</h3></summary>
+                            <p>Yes, it counts any text you can type. A letter with a vowel sign, like कि, may count as two characters, and so do most emoji, because that's how they're stored. For languages written without spaces, such as Chinese or Japanese, use the character count rather than the word count.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is my text saved or shared?</h3></summary>
+                            <p>It's saved in your browser on this device, so it's still there after you close the tab. The counter doesn't send it anywhere. To remove it, clear the box.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is there a length limit?</h3></summary>
+                            <p>There's no set limit. It handles anything from a single line to a long essay.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is it free?</h3></summary>
+                            <p>Yes. It's free, with no sign-up.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-more">
+                <h2 id="guide-more" class="text-h3">More free tools</h2>
+                <div class="guide-body">
+                    <ul class="related">
+                        <li><a href="/apps/qrcode-generator/getqrcode.html"><span class="text-h4">QR code generator</span><span class="related-desc">Turn any link into a QR code and download it as an image or a PDF.</span></a></li>
+                        <li><a href="/apps/calculator/simple-calculator.html"><span class="text-h4">Calculator</span><span class="related-desc">A simple calculator for quick sums, on screen or from your keyboard.</span></a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="wordmark text-h2" href="/" aria-label="Nabin Paudel — home">NABIN<br>PAUDEL<span>.</span></a>
+                    <p>Technical Project Manager, builder, entrepreneur and educator working across technology, business, and execution.</p>
+                </div>
+                <nav class="footer-tools" aria-label="Free tools">
+                    <p class="footer-label text-meta">Free tools</p>
+                    <ul class="footer-links">
+                        <li><a href="/apps/qrcode-generator/getqrcode.html">QR code generator</a></li>
+                        <li><a href="/apps/character-counter/counter.html" aria-current="page">Character counter</a></li>
+                        <li><a href="/apps/calculator/simple-calculator.html">Calculator</a></li>
+                        <li><a href="/apps">All tools</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-pages" aria-label="Pages">
+                    <p class="footer-label text-meta">Pages</p>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/work">Work</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/case-studies">Case studies</a></li>
+                        <li><a href="/blogs">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom text-meta">
+                <p>&copy; <span data-year>2026</span> Nabin Paudel</p>
+                <a href="#main">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script src="/apps/_shared/apps.js" defer></script>
+</body>
+</html>

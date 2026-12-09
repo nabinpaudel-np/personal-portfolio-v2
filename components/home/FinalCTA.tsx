@@ -1,16 +1,14 @@
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "@untitledui/icons";
+import { ArrowUpRight } from "@untitledui/icons";
 import { Button } from "@/components/base/buttons/button";
 import Container from "@/components/layout/Container";
-import { CONTACT_HREF, LINKEDIN_URL } from "@/lib/site";
+import { CONTACT_HREF } from "@/lib/site";
 
 export default function FinalCTA() {
   return (
-    <section className="bg-brand-500 text-neutral-950">
+    <section className="bg-accent text-on-accent">
       <Container className="py-16 md:py-24">
-        <p className="font-mono text-xs">Got something? —</p>
-        {/* Mobile size keeps the widest word ("SOMETHING", 7.96em) inside the screen. */}
-        <h2 className="mt-6 font-poster text-[calc((100vw-2rem)/8.05)] leading-[0.86] md:text-[10.5vw] xl:text-[132px]">
+        <p className="font-mono text-meta">Got something? —</p>
+        <h2 className="mt-6 text-hero">
           LET&apos;S MAKE
           <br />
           SOMETHING
@@ -18,30 +16,23 @@ export default function FinalCTA() {
           HAPPEN.
         </h2>
 
-        <div className="mt-12 grid gap-8 border-t border-neutral-950/25 pt-8 md:mt-16 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-xl text-lg text-pretty lg:col-span-7 md:text-xl">
+        <div className="mt-12 grid gap-8 border-t border-on-accent/25 pt-8 md:mt-16 lg:grid-cols-12 lg:items-end">
+          <p className="max-w-xl text-body-lg text-pretty lg:col-span-7">
             A project that needs leadership? Something you want built? A team that&apos;s stuck? Or just an interesting
             problem that needs figuring out?
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-5 lg:justify-end">
+            {/* CONTACT_HREF is LinkedIn for now, so no separate LinkedIn link. */}
             <Button
               href={CONTACT_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
               size="xl"
-              color="primary"
-              iconTrailing={<ArrowRight data-icon />}
-              className="hover:bg-neutral-800 hover:text-white hover:*:data-icon:text-white"
+              color="dark"
+              iconTrailing={<ArrowUpRight data-icon />}
             >
               Tell me about it
             </Button>
-            <Link
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-md font-semibold underline decoration-neutral-950/40 underline-offset-4 outline-neutral-950 hover:decoration-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              LinkedIn
-              <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
           </div>
         </div>
       </Container>

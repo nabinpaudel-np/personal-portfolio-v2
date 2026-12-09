@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free Online Calculator — Nabin Paudel</title>
+    <meta name="description" content="Free online calculator for quick sums: add, subtract, multiply and divide, with decimals and keyboard shortcuts. Works on phones, and offline once loaded.">
+    <meta name="author" content="Nabin Paudel">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://paudelnabin.com.np/apps/calculator/simple-calculator.html">
+    <meta name="theme-color" content="#0b0f17">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nabin Paudel">
+    <meta property="og:title" content="Free Online Calculator">
+    <meta property="og:description" content="Free online calculator for quick sums: add, subtract, multiply and divide, with decimals and keyboard shortcuts. Works on phones, and offline once loaded.">
+    <meta property="og:url" content="https://paudelnabin.com.np/apps/calculator/simple-calculator.html">
+    <meta property="og:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@nabinpaudel_">
+    <meta name="twitter:creator" content="@nabinpaudel_">
+    <meta name="twitter:title" content="Free Online Calculator">
+    <meta name="twitter:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+
+    <!-- Applies a saved light choice before first paint (same key as the site). -->
+    <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark-mode")}catch(e){}</script>
+    <link rel="preload" href="/apps/_shared/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/apps/_shared/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/apps/_shared/apps.css">
+    <link rel="stylesheet" href="./calculator-style.css">
+
+    <!-- AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2793638885489532">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2793638885489532" crossorigin="anonymous"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculator",
+      "url": "https://paudelnabin.com.np/apps/calculator/simple-calculator.html",
+      "description": "Free online calculator for quick sums: add, subtract, multiply and divide, with decimals and keyboard shortcuts. Works on phones, and offline once loaded.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nabin Paudel",
+        "url": "https://paudelnabin.com.np/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this calculator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It's free, with no sign-up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use my keyboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Type numbers and . for decimals, + - * / for the operators, Enter for the answer and Esc to clear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it follow the order of operations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Multiplication and division are done before addition and subtraction, so 2 + 3 × 4 = 14."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The buttons are sized for touch and the layout fits small screens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it do percentages, square roots or brackets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. It covers the four basic operations and decimals. For a percentage, multiply by the decimal: 15% of 80 is 80 × 0.15."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once the page has loaded, yes. Every calculation happens in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is anything I enter saved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Your sums only live on the page and are gone when you reload or close it."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="/" aria-label="Nabin Paudel — home">NABIN<span>.</span></a>
+            <nav class="nav" aria-label="Primary">
+                <a href="/work">Work</a>
+                <a href="/about">About</a>
+                <a href="/case-studies">Case studies</a>
+                <a href="/blogs">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a class="btn btn-primary btn-sm header-cta" href="https://www.linkedin.com/in/innabinpaudel/" target="_blank" rel="noopener noreferrer">
+                    Let's talk
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container page">
+        <div class="page-head">
+            <h1 class="text-h2">Online <span class="accent">calculator</span></h1>
+            <div class="page-intro">
+                <p class="lead">A simple calculator for quick sums. It works with your keyboard too.</p>
+            </div>
+        </div>
+
+        <div class="tool">
+            <section class="panel span-5" aria-label="Calculator">
+                <input type="text" id="display" class="calc-display text-h2" readonly placeholder="0" aria-label="Result">
+                <div class="keys">
+                    <button type="button" class="key key-fn" onclick="clearDisplay()" aria-label="Clear">C</button>
+                    <button type="button" class="key key-op" onclick="appendToDisplay('/')" aria-label="Divide">÷</button>
+                    <button type="button" class="key key-op" onclick="appendToDisplay('*')" aria-label="Multiply">×</button>
+                    <button type="button" class="key key-op" onclick="appendToDisplay('-')" aria-label="Subtract">−</button>
+                    <button type="button" class="key" onclick="appendToDisplay('7')">7</button>
+                    <button type="button" class="key" onclick="appendToDisplay('8')">8</button>
+                    <button type="button" class="key" onclick="appendToDisplay('9')">9</button>
+                    <button type="button" class="key key-op key-tall" onclick="appendToDisplay('+')" aria-label="Add">+</button>
+                    <button type="button" class="key" onclick="appendToDisplay('4')">4</button>
+                    <button type="button" class="key" onclick="appendToDisplay('5')">5</button>
+                    <button type="button" class="key" onclick="appendToDisplay('6')">6</button>
+                    <button type="button" class="key" onclick="appendToDisplay('1')">1</button>
+                    <button type="button" class="key" onclick="appendToDisplay('2')">2</button>
+                    <button type="button" class="key" onclick="appendToDisplay('3')">3</button>
+                    <button type="button" class="key key-eq key-tall" onclick="calculateResult()" aria-label="Equals">=</button>
+                    <button type="button" class="key key-wide" onclick="appendToDisplay('0')">0</button>
+                    <button type="button" class="key" onclick="appendToDisplay('.')" aria-label="Decimal point">.</button>
+                </div>
+            </section>
+
+            <section class="panel span-4 shortcuts" aria-labelledby="keyboard-title">
+                <h2 id="keyboard-title" class="panel-label text-meta">Keyboard</h2>
+                <dl class="shortcut-list">
+                    <div class="shortcut">
+                        <dt><kbd>0</kbd>–<kbd>9</kbd> <kbd>.</kbd></dt>
+                        <dd>Numbers</dd>
+                    </div>
+                    <div class="shortcut">
+                        <dt><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd></dt>
+                        <dd>Operators</dd>
+                    </div>
+                    <div class="shortcut">
+                        <dt><kbd>Enter</kbd></dt>
+                        <dd>Calculate</dd>
+                    </div>
+                    <div class="shortcut">
+                        <dt><kbd>Esc</kbd></dt>
+                        <dd>Clear</dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
+        <div class="guide">
+            <section class="guide-section" aria-labelledby="guide-about">
+                <h2 id="guide-about" class="text-h3">About this calculator</h2>
+                <div class="guide-body">
+                    <p>A plain, fast calculator for everyday sums: adding up a bill, splitting costs, checking a quote or making a quick estimate. It handles addition, subtraction, multiplication, division and decimals, and follows the usual order of operations.</p>
+                    <p>Use the buttons, or type on your keyboard: numbers, the + - * / keys, Enter for the answer and Esc to start again. Once the page has loaded it needs no internet connection, and nothing you enter is stored.</p>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-how">
+                <h2 id="guide-how" class="text-h3">How to use it</h2>
+                <div class="guide-body">
+                    <ol class="steps">
+                        <li>
+                            <h3 class="text-h4">Enter the sum</h3>
+                            <p>Tap the buttons or type, for example 12.5 × 4 + 3.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Get the answer</h3>
+                            <p>Press = or Enter.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Keep going</h3>
+                            <p>The result stays on screen, so you can add another operation to it.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Start again</h3>
+                            <p>Press C or Esc to clear.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-table">
+                <h2 id="guide-table" class="text-h3">Everyday examples</h2>
+                <div class="guide-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">To work out</th><th scope="col">Type</th><th scope="col">Answer</th></tr></thead>
+                            <tbody>
+                                <tr><td>15% of 80</td><td class="num">80 × 0.15</td><td class="num">12</td></tr>
+                                <tr><td>A 2,450 bill split four ways</td><td class="num">2450 ÷ 4</td><td class="num">612.5</td></tr>
+                                <tr><td>A price plus 13% VAT</td><td class="num">1500 × 1.13</td><td class="num">1695</td></tr>
+                                <tr><td>Area of a 4.5 m × 3.2 m room</td><td class="num">4.5 × 3.2</td><td class="num">14.4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-notes">
+                <h2 id="guide-notes" class="text-h3">Good to know</h2>
+                <div class="guide-body">
+                    <ul class="notes">
+                        <li><strong>Order of operations:</strong> × and ÷ come before + and −, so 2 + 3 × 4 gives 14, not 20. To add first, work it out in two steps.</li>
+                        <li><strong>Decimals:</strong> use the . key, for example 19.99 × 3.</li>
+                        <li><strong>Errors:</strong> an unfinished sum, like 5 × with nothing after it, shows Error. Press C to start again.</li>
+                        <li><strong>Dividing by zero</strong> shows Infinity.</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-faq">
+                <h2 id="guide-faq" class="text-h3">Frequently asked questions</h2>
+                <div class="guide-body">
+                    <div class="faq">
+                        <details>
+                            <summary><h3 class="text-h4">Is this calculator free?</h3></summary>
+                            <p>Yes. It's free, with no sign-up.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Can I use my keyboard?</h3></summary>
+                            <p>Yes. Type numbers and . for decimals, + - * / for the operators, Enter for the answer and Esc to clear.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Does it follow the order of operations?</h3></summary>
+                            <p>Yes. Multiplication and division are done before addition and subtraction, so 2 + 3 × 4 = 14.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Does it work on my phone?</h3></summary>
+                            <p>Yes. The buttons are sized for touch and the layout fits small screens.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Can it do percentages, square roots or brackets?</h3></summary>
+                            <p>Not yet. It covers the four basic operations and decimals. For a percentage, multiply by the decimal: 15% of 80 is 80 × 0.15.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Does it work offline?</h3></summary>
+                            <p>Once the page has loaded, yes. Every calculation happens in your browser.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is anything I enter saved?</h3></summary>
+                            <p>No. Your sums only live on the page and are gone when you reload or close it.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-more">
+                <h2 id="guide-more" class="text-h3">More free tools</h2>
+                <div class="guide-body">
+                    <ul class="related">
+                        <li><a href="/apps/qrcode-generator/getqrcode.html"><span class="text-h4">QR code generator</span><span class="related-desc">Turn any link into a QR code and download it as an image or a PDF.</span></a></li>
+                        <li><a href="/apps/character-counter/counter.html"><span class="text-h4">Character counter</span><span class="related-desc">Count characters, words and sentences as you type, in any language.</span></a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="wordmark text-h2" href="/" aria-label="Nabin Paudel — home">NABIN<br>PAUDEL<span>.</span></a>
+                    <p>Technical Project Manager, builder, entrepreneur and educator working across technology, business, and execution.</p>
+                </div>
+                <nav class="footer-tools" aria-label="Free tools">
+                    <p class="footer-label text-meta">Free tools</p>
+                    <ul class="footer-links">
+                        <li><a href="/apps/qrcode-generator/getqrcode.html">QR code generator</a></li>
+                        <li><a href="/apps/character-counter/counter.html">Character counter</a></li>
+                        <li><a href="/apps/calculator/simple-calculator.html" aria-current="page">Calculator</a></li>
+                        <li><a href="/apps">All tools</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-pages" aria-label="Pages">
+                    <p class="footer-label text-meta">Pages</p>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/work">Work</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/case-studies">Case studies</a></li>
+                        <li><a href="/blogs">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom text-meta">
+                <p>&copy; <span data-year>2026</span> Nabin Paudel</p>
+                <a href="#main">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./calculator-script.js"></script>
+    <script src="/apps/_shared/apps.js" defer></script>
+</body>
+</html>

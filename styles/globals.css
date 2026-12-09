@@ -83,15 +83,362 @@ html {
     letter-spacing: -0.04em;
 }
 
-/* Poster setting: Archivo at full weight and full width. */
+/* Poster setting: the display face at its heaviest loaded weight. */
 @utility font-poster {
-    font-weight: 900;
-    font-stretch: 125%;
+    font-family: var(--font-display);
+    font-weight: 700;
     letter-spacing: -0.03em;
+}
+
+/* Headings use the display face (Plus Jakarta Sans); everything else inherits Inter.
+   In the base layer so a utility on a heading (e.g. font-mono captions) still wins. */
+@layer base {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Homepage intro — components/layout/IntroLoader.tsx (timings set inline there).
+ * Hidden unless its inline script sets html[data-intro]. Unlayered on purpose so
+ * `display` here beats utilities.
+ * ------------------------------------------------------------------------- */
+
+@property --intro-pct {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+}
+
+.intro {
+    display: none;
+}
+
+html[data-intro] .intro {
+    display: flex;
+    animation: intro-exit var(--intro-exit) cubic-bezier(0.76, 0, 0.24, 1) var(--intro-exit-at) forwards;
+}
+
+/* Each row arrives, then turns grey with "Done" when the next one starts. */
+.intro-row {
+    --t: calc(var(--intro-start) + var(--i) * var(--intro-step));
+    animation: intro-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--t) both;
+}
+.intro-task {
+    animation: intro-dim 200ms linear calc(var(--t) + var(--intro-step)) forwards;
+}
+.intro-done {
+    animation: intro-fade 160ms linear calc(var(--t) + var(--intro-step)) both;
+}
+
+.intro-live-row {
+    animation: intro-fade 120ms linear var(--intro-live) both;
+}
+.intro-live {
+    animation: intro-rise 480ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--intro-live) both;
+}
+
+.intro-bar {
+    animation: intro-grow var(--intro-run) linear var(--intro-start) both;
+}
+.intro-pct {
+    counter-reset: intro-pct var(--intro-pct);
+    animation: intro-count var(--intro-run) linear var(--intro-start) both;
+}
+.intro-pct::after {
+    content: counter(intro-pct) "%";
+}
+
+@keyframes intro-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+@keyframes intro-fade {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes intro-dim {
+    to {
+        color: var(--color-fg-quaternary);
+    }
+}
+@keyframes intro-rise {
+    from {
+        transform: translateY(105%);
+    }
+}
+@keyframes intro-grow {
+    from {
+        transform: scaleX(0);
+    }
+}
+@keyframes intro-count {
+    to {
+        --intro-pct: 100;
+    }
+}
+@keyframes intro-exit {
+    to {
+        transform: translateY(-100%);
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Folder stack — components/home/FolderStack.tsx. Each <li> sets --folder.
+ * ------------------------------------------------------------------------- */
+
+/* The <li> is click-through so the strip beside a tab still belongs to the folder
+   underneath it; the coloured parts take pointer events back. */
+.folder {
+    /* One curve and duration for every folder motion, so a folder closing while
+       another opens nets out to a smooth change in stack height. */
+    --folder-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --folder-time: 550ms;
+    position: relative;
+    pointer-events: none;
+    transition: transform var(--folder-time) var(--folder-ease);
+}
+.folder-tab,
+.folder-band {
+    pointer-events: auto;
+}
+
+/* Concave "shoulders" where the tab meets the folder. */
+.folder-tab::before,
+.folder-tab::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+}
+.folder-tab::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 0, transparent 11.5px, var(--folder) 12px);
+}
+.folder-tab::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--folder) 12px);
+}
+
+/* The open folder lifts out of the stack. Its foot extends down behind the next folder
+   so no gap opens underneath. The lift follows the open state, not :hover — :hover
+   flickers between folders as they resize under a still cursor. */
+.folder-foot {
+    position: relative;
+}
+.folder:not(:last-child) .folder-foot::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 12px;
+    background: var(--folder);
+}
+.folder[data-open] {
+    transform: translateY(-10px);
+}
+.folder-icon {
+    transition: rotate var(--folder-time) var(--folder-ease);
+}
+.folder[data-open] .folder-icon {
+    rotate: 45deg;
+}
+
+/* Selected work cards reuse the folder look (components/home/SelectedWork.tsx). Their
+   tab is flush left, so only the right shoulder; the cover gets a round bite at the
+   bottom-right where the arrow button sits (button 56px, centred 8px in from the corner). */
+.work-tab::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle at 100% 0, transparent 11.5px, var(--folder) 12px);
+}
+.work-notch {
+    mask-image: radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), transparent 34px, #000 34.5px);
+}
+
+/* Inner notch (How I got here cards): the arrow button sits inside the image's corner
+   (56px, 4px in → centre 32px in); the image loses a round bite around it plus the
+   corner quadrant behind it, so no slivers remain. */
+.notch-in {
+    --c: 32px;
+    --r: 34px;
+    mask-image:
+        radial-gradient(circle at calc(100% - var(--c)) calc(100% - var(--c)), transparent var(--r), #000 calc(var(--r) + 0.5px)),
+        conic-gradient(from 0deg at calc(100% - var(--c)) calc(100% - var(--c)), #000 90deg, transparent 90deg 180deg, #000 180deg);
+    mask-composite: intersect;
+}
+
+/* Skills ribbon — components/home/SkillsRibbon.tsx. */
+.ribbon-track {
+    animation: ribbon 45s linear infinite;
+}
+@keyframes ribbon {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Open/close: animate the row height 0fr ↔ 1fr; hide closed content from AT and Tab.
+   The text fades and settles in just behind the height, and fades out fast on close. */
+.folder-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+        grid-template-rows var(--folder-time) var(--folder-ease),
+        visibility 0s linear var(--folder-time);
+}
+.folder-body > div {
+    min-height: 0;
+    overflow: hidden;
+}
+.folder-body > div > div {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+        opacity 180ms ease-out,
+        translate var(--folder-time) var(--folder-ease);
+}
+.folder[data-open] .folder-body {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+}
+.folder[data-open] .folder-body > div > div {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+        opacity 320ms ease-out 120ms,
+        translate var(--folder-time) var(--folder-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .folder,
+    .folder-icon,
+    .folder-body,
+    .folder-body > div > div {
+        transition: none;
+    }
+    .doc-caret,
+    .ribbon-track {
+        animation: none;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Doc story — components/about/DocStory.tsx. Each word span carries --p (its
+ * position in the paragraph, 0–1); the paragraph's view timeline inks the words in
+ * order, grey → dark, while the paragraph rises through the lower half of the screen.
+ * No support → text simply renders dark. Keep ancestors free of overflow: hidden/auto —
+ * that makes them the scroll container and freezes the timeline (use overflow: clip).
+ * ------------------------------------------------------------------------- */
+
+@supports (animation-timeline: view()) {
+    .doc-reveal {
+        view-timeline-name: --doc-reveal;
+    }
+    .doc-reveal > span {
+        animation: doc-ink linear both;
+        animation-timeline: --doc-reveal;
+        animation-range: cover calc(8% + var(--p) * 30%) cover calc(14% + var(--p) * 30%);
+    }
+}
+@keyframes doc-ink {
+    from {
+        color: var(--color-fg-quaternary);
+    }
+    to {
+        color: var(--color-text-primary);
+    }
+}
+
+/* Blinking text cursor after the last word. */
+.doc-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    margin-left: -0.2em;
+    vertical-align: -0.2em;
+    background: var(--color-accent);
+    animation: doc-caret 1.06s steps(1) infinite;
+}
+@keyframes doc-caret {
+    50% {
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
+}
+
+/* ---------------------------------------------------------------------------
+ * Career timeline — components/home/CareerTimeline.tsx. The aqua fill grows down the rail
+ * as the list passes the 60% line of the screen, and each marker turns aqua as the fill
+ * reaches it (both ranges start 40vh after the element's top enters, so they stay in step).
+ * No support or reduced motion → the rail is full and every marker lit.
+ * ------------------------------------------------------------------------- */
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .timeline-rail {
+            view-timeline-name: --timeline-rail;
+        }
+        .timeline-fill {
+            transform-origin: top;
+            animation: timeline-fill linear both;
+            animation-timeline: --timeline-rail;
+            animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
+        }
+        .timeline-node {
+            animation: timeline-node linear both;
+            animation-timeline: view();
+            animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
+        }
+    }
+}
+@keyframes timeline-fill {
+    from {
+        scale: 1 0;
+    }
+}
+@keyframes timeline-node {
+    from {
+        background-color: var(--color-bg-quaternary);
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Theme switch — components/layout/ThemeToggle.tsx. The new theme is revealed as a
+ * circle growing from the toggle while it fades up (clip-path + opacity animated from JS on
+ * the new snapshot; timing lives there), so drop the default cross-fade on both snapshots and
+ * its plus-lighter blend, which would flash the overlap.
+ * Element transitions pause meanwhile, so buttons and links don't fade in late.
+ * Scoped to the attribute so other view transitions keep their defaults.
+ * ------------------------------------------------------------------------- */
+
+html[data-theme-switching]::view-transition-old(root),
+html[data-theme-switching]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+    transition: none !important;
 }

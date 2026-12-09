@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- A made-up, colorful landing page for the store screenshots to pick colors from. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sunday Studio</title>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url("/color-picker/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url("/color-picker/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Jakarta"; font-weight: 700; src: url("/color-picker/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2"); }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; overflow: hidden; }
+      body { background: #fff6ea; color: #2a1d3a; font: 400 15px/1.55 "Inter", sans-serif; }
+      nav { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 48px; }
+      .logo { font: 700 19px/1 "Jakarta", sans-serif; letter-spacing: -0.01em; }
+      .logo span { color: #ff6b5b; }
+      .links { display: flex; gap: 28px; align-items: center; font-weight: 600; font-size: 14px; color: #5b4a6b; }
+      .links a:last-child { color: #fff; background: #3d4aa8; padding: 9px 16px; border-radius: 999px; }
+      main { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: center; padding: 28px 48px 0; }
+      .eyebrow { display: inline-block; font-weight: 600; font-size: 13px; color: #8e3b79; background: #f8dcec; padding: 5px 12px; border-radius: 999px; }
+      h1 { margin-top: 18px; font: 700 48px/1.05 "Jakarta", sans-serif; letter-spacing: -0.025em; }
+      h1 em { font-style: normal; color: #ff6b5b; }
+      p.lead { margin-top: 18px; max-width: 30em; color: #5b4a6b; font-size: 16px; }
+      .cta { display: flex; gap: 12px; margin-top: 26px; }
+      .btn { font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 999px; }
+      .btn.primary { background: #ff6b5b; color: #fff; box-shadow: 0 6px 16px rgb(255 107 91 / 0.35); }
+      .btn.ghost { border: 2px solid #2a1d3a; }
+      .palette { display: flex; gap: 10px; margin-top: 34px; }
+      .palette i { width: 44px; height: 44px; border-radius: 12px; }
+      .art { position: relative; height: 440px; border-radius: 28px; overflow: hidden;
+        background: linear-gradient(180deg, #ffd37a 0%, #ffb547 30%, #ff8a5b 58%, #e0607e 80%, #8e3b79 100%); }
+      .sun { position: absolute; left: 50%; top: 150px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background: #fff1c9; box-shadow: 0 0 60px rgb(255 241 201 / 0.8); }
+      .hill { position: absolute; left: -10%; width: 120%; border-radius: 50% 50% 0 0; }
+      .h1 { top: 255px; height: 300px; background: #2ba59a; left: -30%; width: 90%; }
+      .h2 { top: 290px; height: 300px; background: #1f7f86; left: 35%; width: 95%; }
+      .h3 { top: 340px; height: 300px; background: #3d4aa8; }
+      .bird { position: absolute; width: 22px; height: 8px; border-top: 3px solid #5b2a5c; border-radius: 50% 50% 0 0; }
+      .card { position: absolute; left: 24px; bottom: 24px; background: #fff; border-radius: 16px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 30px rgb(42 29 58 / 0.25); }
+      .card b { display: block; font: 700 14px/1.2 "Jakarta", sans-serif; }
+      .card small { color: #8a7a99; font-size: 12px; }
+      .dot { width: 34px; height: 34px; border-radius: 10px; background: #ffb547; }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Sunday Studio<span>.</span></div>
+      <div class="links"><a>Work</a><a>Palettes</a><a>Journal</a><a>Start a project</a></div>
+    </nav>
+    <main>
+      <section>
+        <span class="eyebrow">New: the Autumn palette</span>
+        <h1>Colors that feel like a <em>weekend</em>.</h1>
+        <p class="lead">We design brands and websites with warm, confident color. Here's the palette from our latest project.</p>
+        <div class="cta"><span class="btn primary">See the palette</span><span class="btn ghost">Our work</span></div>
+        <div class="palette">
+          <i style="background: #ff6b5b"></i><i style="background: #ffb547"></i><i style="background: #2ba59a"></i>
+          <i style="background: #3d4aa8"></i><i style="background: #8e3b79"></i><i style="background: #2a1d3a"></i>
+        </div>
+      </section>
+      <div class="art" aria-hidden="true">
+        <div class="sun"></div>
+        <span class="bird" style="left: 90px; top: 80px"></span>
+        <span class="bird" style="left: 124px; top: 64px; transform: scale(0.8)"></span>
+        <div class="hill h1"></div>
+        <div class="hill h2"></div>
+        <div class="hill h3"></div>
+        <div class="card"><span class="dot"></span><span><b>Saffron</b><small>Primary accent</small></span></div>
+      </div>
+    </main>
+  </body>
+</html>

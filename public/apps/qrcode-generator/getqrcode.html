@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Free QR Code Generator — Nabin Paudel</title>
+    <meta name="description" content="Create unlimited static QR codes for any link and download them as PNG, JPG, SVG or PDF. Free, no sign-up, and the codes never expire.">
+    <meta name="keywords" content="QR Code, Generator, Free QR Code, PDF, PNG, SVG">
+    <meta name="author" content="Nabin Paudel">
+    <link rel="canonical" href="https://paudelnabin.com.np/apps/qrcode-generator/getqrcode.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nabin Paudel">
+    <meta property="og:title" content="Free QR Code Generator">
+    <meta property="og:description" content="Create unlimited static QR codes for any link and download them as PNG, JPG, SVG or PDF. Free, no sign-up, and the codes never expire.">
+    <meta property="og:url" content="https://paudelnabin.com.np/apps/qrcode-generator/getqrcode.html">
+    <meta property="og:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free QR Code Generator">
+    <meta name="twitter:image" content="https://paudelnabin.com.np/NabinPaudel.jpg">
+    <meta name="theme-color" content="#0b0f17">
+    <!-- Applies a saved light choice before first paint (same key as the site). -->
+    <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark-mode")}catch(e){}</script>
+    <link rel="preload" href="/apps/_shared/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/apps/_shared/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/apps/_shared/apps.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "QR code generator",
+      "url": "https://paudelnabin.com.np/apps/qrcode-generator/getqrcode.html",
+      "description": "Create unlimited static QR codes for any link and download them as PNG, JPG, SVG or PDF. Free, no sign-up, and the codes never expire.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nabin Paudel",
+        "url": "https://paudelnabin.com.np/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this QR code generator free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It's free, with no sign-up and no limit on how many codes you make."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the QR codes expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. These are static codes: the link is stored in the code itself, so it works for as long as the link does. There's no service in the middle that could expire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I track how many people scan my code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not with a static code. Counting scans needs a dynamic QR code, which sends people through a redirect service first. To see visits from a static code, add UTM tags to your link and check your website analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the link after printing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The link is part of the code, so a new link needs a new code. If the destination might change, point the code at a page you control and update that page instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a QR code hold text instead of a link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Type any text and the code shows it when scanned. Keep it short: the more you put in, the denser and harder to scan the code becomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What size should my QR code be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least 2 × 2 cm (about 0.8 × 0.8 in) for print, and bigger the further away people stand: roughly one unit of width for every ten units of distance. For screens, 256 pixels is plenty."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an app to scan a QR code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. The camera apps on recent iPhones and Android phones read QR codes directly: point the camera and tap the link that appears."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my link stored or tracked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The code is generated in your browser, and the link isn't sent to or stored on any server."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="/" aria-label="Nabin Paudel — home">NABIN<span>.</span></a>
+            <nav class="nav" aria-label="Primary">
+                <a href="/work">Work</a>
+                <a href="/about">About</a>
+                <a href="/case-studies">Case studies</a>
+                <a href="/blogs">Blog</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <a class="btn btn-primary btn-sm header-cta" href="https://www.linkedin.com/in/innabinpaudel/" target="_blank" rel="noopener noreferrer">
+                    Let's talk
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container page">
+        <div class="page-head">
+            <h1 class="text-h2">QR code <span class="accent">generator</span></h1>
+            <div class="page-intro">
+                <p class="lead">Create unlimited QR codes and download them as PNG, JPG, SVG or PDF. The codes never expire, and nothing you enter is tracked.</p>
+            </div>
+        </div>
+
+        <div class="tool">
+            <section class="panel span-5" aria-labelledby="settings-title">
+                <h2 id="settings-title" class="panel-label text-meta">(01) Settings</h2>
+                <div class="form">
+                    <div class="field">
+                        <label class="label text-ui" for="urlInput">URL</label>
+                        <input class="input" type="text" id="urlInput" placeholder="https://example.com" value="" required>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label class="label text-ui" for="widthInput">Width (px)</label>
+                            <input class="input" type="number" id="widthInput" value="256" min="100" max="512">
+                        </div>
+                        <div class="field">
+                            <label class="label text-ui" for="heightInput">Height (px)</label>
+                            <input class="input" type="number" id="heightInput" value="256" min="100" max="512">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="label text-ui" for="formatInput">Format</label>
+                        <select class="select" id="formatInput">
+                            <option value="png" selected>PNG</option>
+                            <option value="jpg">JPG</option>
+                            <option value="svg">SVG</option>
+                            <option value="pdf">PDF</option>
+                        </select>
+                        <p class="hint">Width and height set the size of SVG and PDF downloads. PNG and JPG are 256 × 256.</p>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-xl btn-block" onclick="generateQRCode()">Generate QR code</button>
+                </div>
+            </section>
+
+            <section class="panel span-7 preview" aria-labelledby="preview-title">
+                <h2 id="preview-title" class="panel-label text-meta">(02) Preview</h2>
+                <div class="preview-body">
+                    <div class="qr-frame">
+                        <canvas id="qrCanvas" width="256" height="256" role="img" aria-label="QR code preview"></canvas>
+                    </div>
+                    <a id="downloadLink" class="btn btn-secondary btn-xl" style="display:none;" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        <span>Download QR code</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+        <div class="guide">
+            <section class="guide-section" aria-labelledby="guide-about">
+                <h2 id="guide-about" class="text-h3">About this QR code generator</h2>
+                <div class="guide-body">
+                    <p>A QR code stores a link, or any short text, as a pattern of squares that a phone camera can read. Point a camera at it and the link opens, with no typing. That makes QR codes handy on posters, menus, business cards, packaging, slides and anything else that's printed or shown on a screen.</p>
+                    <p>This generator makes static QR codes: your link is written straight into the code, so it keeps working for as long as the link does. There's no account, no limit on how many you make and no redirect service in between, so nothing can expire or be switched off later. The code is drawn in your browser, and the link you type isn't sent to a server.</p>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-how">
+                <h2 id="guide-how" class="text-h3">How to make a QR code</h2>
+                <div class="guide-body">
+                    <ol class="steps">
+                        <li>
+                            <h3 class="text-h4">Paste your link</h3>
+                            <p>Type or paste the web address, or the text, you want the code to open. Include https:// for websites.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Choose a format</h3>
+                            <p>PNG suits most uses. For SVG and PDF downloads, set the width and height in pixels.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Generate</h3>
+                            <p>Press Generate QR code and check the preview.</p>
+                        </li>
+                        <li>
+                            <h3 class="text-h4">Test, then download</h3>
+                            <p>Scan the preview with your phone camera to make sure it opens the right page, then press Download.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-table">
+                <h2 id="guide-table" class="text-h3">Which format should I use?</h2>
+                <div class="guide-body">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th scope="col">Format</th><th scope="col">Best for</th></tr></thead>
+                            <tbody>
+                                <tr><td>PNG</td><td>Websites, documents, slides and social posts. Sharp, with a clean white background.</td></tr>
+                                <tr><td>JPG</td><td>Places that only accept JPG uploads. Edges are slightly softer than PNG.</td></tr>
+                                <tr><td>SVG</td><td>Print and design work. It's a vector, so it stays sharp at any size.</td></tr>
+                                <tr><td>PDF</td><td>Sending straight to a printer, or to someone who will print it.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-notes">
+                <h2 id="guide-notes" class="text-h3">Tips for codes that scan first time</h2>
+                <div class="guide-body">
+                    <ul class="notes">
+                        <li>Size it for the distance: make the code roughly a tenth as wide as the distance it's scanned from, and at least 2 cm (about 0.8 in) across in print.</li>
+                        <li>Keep the white border around the code. Scanners use this quiet zone to find the edges.</li>
+                        <li>Keep the contrast high: a dark code on a light background. Inverted or pale codes fail on many phones.</li>
+                        <li>Shorter links make simpler, more reliable codes. Use a short URL for long addresses.</li>
+                        <li>Test the final printed or exported version before you share it.</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-faq">
+                <h2 id="guide-faq" class="text-h3">Frequently asked questions</h2>
+                <div class="guide-body">
+                    <div class="faq">
+                        <details>
+                            <summary><h3 class="text-h4">Is this QR code generator free?</h3></summary>
+                            <p>Yes. It's free, with no sign-up and no limit on how many codes you make.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Do the QR codes expire?</h3></summary>
+                            <p>No. These are static codes: the link is stored in the code itself, so it works for as long as the link does. There's no service in the middle that could expire.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Can I track how many people scan my code?</h3></summary>
+                            <p>Not with a static code. Counting scans needs a dynamic QR code, which sends people through a redirect service first. To see visits from a static code, add UTM tags to your link and check your website analytics.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Can I change the link after printing?</h3></summary>
+                            <p>No. The link is part of the code, so a new link needs a new code. If the destination might change, point the code at a page you control and update that page instead.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Can a QR code hold text instead of a link?</h3></summary>
+                            <p>Yes. Type any text and the code shows it when scanned. Keep it short: the more you put in, the denser and harder to scan the code becomes.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">What size should my QR code be?</h3></summary>
+                            <p>At least 2 × 2 cm (about 0.8 × 0.8 in) for print, and bigger the further away people stand: roughly one unit of width for every ten units of distance. For screens, 256 pixels is plenty.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Do I need an app to scan a QR code?</h3></summary>
+                            <p>Usually not. The camera apps on recent iPhones and Android phones read QR codes directly: point the camera and tap the link that appears.</p>
+                        </details>
+                        <details>
+                            <summary><h3 class="text-h4">Is my link stored or tracked?</h3></summary>
+                            <p>No. The code is generated in your browser, and the link isn't sent to or stored on any server.</p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <section class="guide-section" aria-labelledby="guide-more">
+                <h2 id="guide-more" class="text-h3">More free tools</h2>
+                <div class="guide-body">
+                    <ul class="related">
+                        <li><a href="/apps/character-counter/counter.html"><span class="text-h4">Character counter</span><span class="related-desc">Count characters, words and sentences as you type, in any language.</span></a></li>
+                        <li><a href="/apps/calculator/simple-calculator.html"><span class="text-h4">Calculator</span><span class="related-desc">A simple calculator for quick sums, on screen or from your keyboard.</span></a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="wordmark text-h2" href="/" aria-label="Nabin Paudel — home">NABIN<br>PAUDEL<span>.</span></a>
+                    <p>Technical Project Manager, builder, entrepreneur and educator working across technology, business, and execution.</p>
+                </div>
+                <nav class="footer-tools" aria-label="Free tools">
+                    <p class="footer-label text-meta">Free tools</p>
+                    <ul class="footer-links">
+                        <li><a href="/apps/qrcode-generator/getqrcode.html" aria-current="page">QR code generator</a></li>
+                        <li><a href="/apps/character-counter/counter.html">Character counter</a></li>
+                        <li><a href="/apps/calculator/simple-calculator.html">Calculator</a></li>
+                        <li><a href="/apps">All tools</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-pages" aria-label="Pages">
+                    <p class="footer-label text-meta">Pages</p>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/work">Work</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/case-studies">Case studies</a></li>
+                        <li><a href="/blogs">Blog</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom text-meta">
+                <p>&copy; <span id="currentYear" data-year>2026</span> Nabin Paudel</p>
+                <a href="#main">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="/apps/_shared/apps.js" defer></script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
-import Numbers from "@/components/home/Numbers";
 import WhatIDo from "@/components/home/WhatIDo";
-import WaysToWork from "@/components/home/WaysToWork";
+import BookNote from "@/components/home/BookNote";
 import SelectedWork from "@/components/home/SelectedWork";
+import SkillsRibbon from "@/components/home/SkillsRibbon";
 import CareerTimeline from "@/components/home/CareerTimeline";
 import FinalCTA from "@/components/home/FinalCTA";
+import { FEATURES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Technical PM, Builder & Educator",
@@ -17,11 +18,11 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <Numbers />
       <WhatIDo />
-      <WaysToWork />
-      <SelectedWork />
-      <CareerTimeline />
+      <BookNote />
+      {FEATURES.caseStudies && <SelectedWork />}
+      <SkillsRibbon />
+      <CareerTimeline viewAllHref="/about" />
       <FinalCTA />
     </main>
   );

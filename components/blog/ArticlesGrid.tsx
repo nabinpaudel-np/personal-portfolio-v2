@@ -9,7 +9,7 @@ export default function ArticlesGrid({ posts }: { posts: PostMeta[] }) {
     <section className="pb-16 md:pb-24">
       <Container>
         {posts.length === 0 ? (
-          <p className="border-b border-secondary py-16 text-center text-lg text-tertiary">No posts in this category yet.</p>
+          <p className="border-b border-secondary py-16 text-center text-body-lg text-tertiary">No posts in this category yet.</p>
         ) : (
           <>
             {featured && <FeaturedArticle post={featured} />}

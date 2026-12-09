@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Character Counter</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="stats.js"></script>
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <p class="logo">Character Counter<span>.</span></p>
+      <p class="version" id="version"></p>
+    </header>
+
+    <button class="btn btn-primary btn-block" id="hover" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.13 1.58a2 2 0 0 0-1.43 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z" />
+      </svg>
+      Count by hovering
+    </button>
+    <p class="shortcut meta">
+      Shortcut <kbd id="shortcut">Alt+Shift+K</kbd>
+      <button class="link" id="change-shortcut" type="button">Change</button>
+    </p>
+    <p class="error" id="error" role="alert" hidden>
+      Chrome doesn't let extensions read this page. Open a regular website and try again.
+    </p>
+
+    <section class="section" aria-labelledby="selection-label">
+      <div class="section-head">
+        <h2 class="label" id="selection-label">(01) Selected text</h2>
+      </div>
+      <dl class="stats" id="stats" hidden></dl>
+      <div class="copy-row" id="copy-row" hidden>
+        <button class="btn btn-sm btn-secondary" id="copy-counts" type="button">Copy counts</button>
+        <button class="btn btn-sm btn-secondary" id="copy-text" type="button">Copy text</button>
+      </div>
+      <p class="empty" id="selection-empty">
+        Select text on the page to count it here. You can also right-click a selection and choose “Count characters and words”.
+      </p>
+    </section>
+
+    <footer class="foot meta">
+      <a class="link" href="https://paudelnabin.com.np/apps/character-counter/counter.html" target="_blank" rel="noopener">Paste text to count ↗</a>
+      <a class="link" href="https://paudelnabin.com.np/apps" target="_blank" rel="noopener">More free tools ↗</a>
+    </footer>
+  </body>
+</html>

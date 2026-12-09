@@ -1,0 +1,54 @@
+/* Character counter. The theme, header, footer, fields and buttons come from /apps/_shared/apps.css. */
+
+.textarea {
+    min-height: 220px;
+}
+
+.panel .hint {
+    margin-top: 12px;
+}
+
+/* Counts: aqua figures (the site's KPI style), three across on phones, stacked beside the text from lg. */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat dt {
+    color: var(--text-quaternary);
+}
+
+.stat dd {
+    margin-top: 4px;
+    color: var(--text-accent);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .textarea {
+        min-height: 320px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .stat {
+        padding-block: 20px;
+        border-top: 1px solid var(--border-secondary);
+    }
+
+    .stat:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .stat:last-child {
+        padding-bottom: 0;
+    }
+}

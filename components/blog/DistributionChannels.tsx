@@ -37,43 +37,43 @@ const CHANNELS = ALL_CHANNELS.flatMap((c) => {
 
 export default function DistributionChannels() {
   return (
-    <section className="bg-neutral-950 text-white">
+    <section className="bg-secondary">
       <Container className="py-16 md:py-24">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="mb-5 font-mono text-xs text-neutral-500">Elsewhere</p>
-            <h2 className="text-display-md font-bold tracking-display text-balance md:text-display-xl">
+            <p className="mb-5 font-mono text-meta text-quaternary">Elsewhere</p>
+            <h2 className="text-h2 text-balance">
               Where else you can find me
             </h2>
           </div>
-          <p className="text-lg text-pretty text-neutral-400 lg:col-span-5">
+          <p className="text-body-lg max-w-[65ch] text-pretty text-tertiary lg:col-span-5">
             Daily posts, weekly videos, and behind-the-scenes building.
           </p>
         </div>
 
-        <ul className={`mt-12 grid border-t border-white/20 md:mt-16 ${CHANNELS.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        <ul className={`mt-12 grid border-t border-primary md:mt-16 ${CHANNELS.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {CHANNELS.map((c, i) => (
             <li
               key={c.name}
-              className="flex flex-col border-white/15 py-8 not-first:border-t md:pr-6 md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-6"
+              className="flex flex-col border-secondary py-8 not-first:border-t md:pr-6 md:not-first:border-t-0 md:not-first:border-l md:not-first:pl-6"
             >
-              <div className="flex items-baseline justify-between gap-4 font-mono text-xs text-neutral-500">
+              <div className="flex items-baseline justify-between gap-4 font-mono text-meta text-quaternary">
                 <span>0{i + 1}</span>
                 <span>{c.freq}</span>
               </div>
-              <h3 className="mt-6 text-display-xs font-bold tracking-display">{c.name}</h3>
-              <p className="mt-2 text-lg text-white">{c.title}</p>
-              <p className="mt-3 text-md text-neutral-400">{c.body}</p>
-              <p className="mt-4 text-sm text-neutral-500">{c.audience}</p>
+              <h3 className="mt-6 text-h3">{c.name}</h3>
+              <p className="mt-2 font-display text-h4 text-primary">{c.title}</p>
+              <p className="mt-3 text-body text-tertiary">{c.body}</p>
+              <p className="mt-4 text-body text-quaternary">{c.audience}</p>
               <div className="mt-auto pt-8">
                 <a
                   href={c.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-md font-semibold text-white underline decoration-brand-500 decoration-2 underline-offset-4 outline-brand hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="inline-flex items-center gap-1 text-ui text-primary underline decoration-accent decoration-2 underline-offset-4 outline-brand hover:decoration-fg-primary focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {c.cta}
-                  <ArrowUpRight aria-hidden className="size-4 text-neutral-400" />
+                  <ArrowUpRight aria-hidden className="size-4 text-tertiary" />
                 </a>
               </div>
             </li>

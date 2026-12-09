@@ -1,6 +1,7 @@
 ---
 slug: ui-ux-career-in-nepal
 title: "Building a UI/UX Career in Nepal: Skills, Salary, and a Realistic Roadmap"
+headline: "Building a *UI/UX Career* in Nepal: Skills, Salary, and a Realistic Roadmap"
 category: Career Guide
 date: "2023-11-23"
 readTime: "7 min"

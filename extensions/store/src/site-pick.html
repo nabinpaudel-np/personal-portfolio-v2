@@ -1,0 +1,27 @@
+<!doctype html>
+<!--
+  For the extension's page on the site (/apps/handoff-color-picker): just the browser with the real loupe,
+  edge to edge, so the site can give it its own rounded frame. loupe.png is rendered first by make-images.py.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="frame.css" />
+    <style>
+      html, body { width: 740px; height: 503px; }
+      body { display: block; padding: 0; }
+      .browser { border: 0; border-radius: 0; box-shadow: none; }
+      .browser > img { height: 463px; } /* 40px bar + 463 = the full 503px, no strip of background below */
+    </style>
+  </head>
+  <body>
+    <figure class="browser">
+      <div class="bar">
+        <i></i><i></i><i></i>
+        <span class="url">sundaystudio.example</span>
+        <img class="ext" src="/color-picker/icons/icon-32.png" alt="" />
+      </div>
+      <img src="/store/.work/loupe.png" alt="" />
+    </figure>
+  </body>
+</html>

@@ -23,10 +23,10 @@ export default function NewsletterBox() {
       <Container>
         <div className="grid grid-cols-1 gap-8 border-t border-primary pt-8 md:pt-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <h2 className="text-display-md font-bold tracking-display text-balance text-primary md:text-display-xl">
+            <h2 className="text-h2 text-balance text-primary">
               The no-bullshit dispatch
             </h2>
-            <p className="mt-5 max-w-xl text-lg text-pretty text-tertiary">
+            <p className="mt-5 max-w-xl text-body-lg text-pretty text-tertiary">
               Once a month. Practical frameworks on technical project management, builder operations, and tech execution.
               Zero marketing fluff. Unsubscribe anytime.
             </p>
@@ -49,9 +49,9 @@ export default function NewsletterBox() {
                 Subscribe
               </Button>
             </form>
-            <p className="mt-3 font-mono text-xs text-quaternary">One email a month. Your address stays private.</p>
+            <p className="mt-3 font-mono text-meta text-quaternary">One email a month. Your address stays private.</p>
             {sent && (
-              <p role="status" className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
+              <p role="status" className="mt-4 flex items-center gap-2 text-ui text-primary">
                 <CheckCircle aria-hidden className="size-5 text-fg-success-primary" />
                 You&apos;re signed up for the next dispatch.
               </p>

@@ -47,12 +47,12 @@ function FilterTab({ href, active, label, count }: { href: string; active: boole
       scroll={false}
       aria-current={active ? "page" : undefined}
       className={cx(
-        "inline-flex items-baseline gap-1.5 py-3 text-sm font-medium whitespace-nowrap text-primary underline-offset-[6px] outline-brand focus-visible:outline-2 focus-visible:outline-offset-2",
-        active ? "underline decoration-brand-500 decoration-2" : "text-tertiary hover:text-primary hover:underline",
+        "inline-flex items-baseline gap-1.5 py-3 text-ui whitespace-nowrap text-primary underline-offset-[6px] outline-brand focus-visible:outline-2 focus-visible:outline-offset-2",
+        active ? "underline decoration-accent decoration-2" : "text-tertiary hover:text-primary hover:underline",
       )}
     >
       {label}
-      <span className="font-mono text-xs text-quaternary">{count}</span>
+      <span className="font-mono text-meta text-quaternary">{count}</span>
     </Link>
   );
 }

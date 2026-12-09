@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Store screenshot 2: the real popup (popup.html with sample data) open over the page. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="frame.css" />
+    <style>
+      .stage { position: relative; height: 640px; }
+      .stage .browser { position: absolute; top: 40px; left: 0; }
+      .popup {
+        position: absolute; top: 74px; right: 10px; width: 320px; transform: scale(1.3); transform-origin: top right;
+        border: 1px solid #334155; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+      }
+      .popup iframe { display: block; width: 320px; height: 420px; border: 0; }
+    </style>
+  </head>
+  <body>
+    <section>
+      <p class="label">(02) Copy</p>
+      <h1>Copy it as <span>HEX, RGB</span> or HSL.</h1>
+      <p class="lead">Every pick is saved. Open the popup to copy any recent color in the format you need.</p>
+    </section>
+    <div class="stage">
+      <figure class="browser">
+        <div class="bar">
+          <i></i><i></i><i></i>
+          <span class="url">sundaystudio.example</span>
+          <img class="ext" src="/color-picker/icons/icon-32.png" alt="" />
+        </div>
+        <img src="/store/.work/page.png" alt="" />
+      </figure>
+      <div class="popup"><iframe title="Handoff Color Picker popup"></iframe></div>
+    </div>
+    <script>
+      // Size the popup to its content, as Chrome does.
+      const frame = document.querySelector("iframe");
+      frame.addEventListener("load", () => {
+        setTimeout(() => (frame.style.height = `${frame.contentDocument.documentElement.scrollHeight}px`), 300);
+      });
+      frame.src = `/color-picker/popup.html?stub&last=${new URLSearchParams(location.search).get("last") || "FFB547"}`;
+    </script>
+  </body>
+</html>

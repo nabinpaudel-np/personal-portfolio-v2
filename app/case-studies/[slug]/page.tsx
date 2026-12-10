@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "@untitledui/icons";
@@ -26,12 +26,17 @@ function describe(m: CaseStudyMeta) {
   return m.summary || [m.obstacle, m.resolution].filter(Boolean).join(" → ");
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const study = FEATURES.caseStudies ? getCaseStudyBySlug(slug) : null;
   if (!study) return {};
   const m = study.meta;
   const cover = m.cover ? resolveAsset(slug, m.cover).url : null;
+  // A page's openGraph replaces the site's: without a cover, keep the site's share image (app/opengraph-image.jpg).
+  const siteImages = (await parent).openGraph?.images ?? [];
   return {
     title: m.title,
     description: describe(m),
@@ -40,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: describe(m),
       type: "article",
       tags: m.tags,
-      ...(cover && { images: [cover] }),
+      images: cover ? [cover] : siteImages,
     },
   };
 }

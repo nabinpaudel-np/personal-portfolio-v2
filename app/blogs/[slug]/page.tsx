@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPostBySlug } from "@/lib/content";
@@ -12,15 +12,16 @@ export async function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
   const m = post.meta;
+  // A page's openGraph replaces the site's, so keep the site's share image (app/opengraph-image.jpg).
+  const siteImages = (await parent).openGraph?.images ?? [];
   return {
     title: m.title,
     description: m.excerpt,
@@ -30,6 +31,7 @@ export async function generateMetadata({
       type: "article",
       publishedTime: m.date,
       tags: m.tags,
+      images: siteImages,
     },
   };
 }

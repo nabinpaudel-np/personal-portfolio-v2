@@ -132,7 +132,7 @@ Version 1.0 covers the prompts I see people struggle with most. I'll keep improv
 Made by Nabin Paudel. More free tools: https://paudelnabin.com.np/apps
 ```
 
-**Category:** Productivity (or Tools)
+**Category:** Education (or Tools, to pitch it to everyone rather than students first)
 
 **Language:** English
 

@@ -102,7 +102,9 @@ Each extension has an entry in `EXTENSIONS` (`lib/site.ts`). It shows in the **C
 there's never a dead link.
 
 - **Handoff Color Picker** has its own page, `/apps/handoff-color-picker` (`app/apps/handoff-color-picker/page.tsx`),
-  which is also its `homepage_url`. Until `storeUrl` is set, the page says "Coming soon to the Chrome Web Store";
-  paste the store link once the extension is live and it becomes an **Add to Chrome** button. Its images come
+  which is also its `homepage_url`. It's live on the Chrome Web Store, so its `storeUrl` makes the page show an
+  **Add to Chrome** button (without one, the page says "Coming soon to the Chrome Web Store"). Its images come
   from `make-images.py` (see "Store images").
+- **Prompt Polish & Token Saver** works the same way: `/apps/prompt-polish`, live on the store, with its
+  `storeUrl` set.
 - **Character Counter** has no page yet, so it stays off the site.

@@ -161,11 +161,12 @@ the tool in `.panel`s inside `.tool` (12 columns from `lg`: `span-4/5/7/8`), add
 
 ### Chrome extensions (`extensions/`)
 
-Two Manifest V3 extensions in the site's look: **Handoff Color Picker** and **Character Counter** (hover any element to
-count it). They aren't part of the Next build. `extensions/README.md` covers loading them unpacked, zipping and
-publishing; each extension's own `README.md` has its store listing text. Once one is live, put its Chrome Web
-Store URL in `storeUrl` in `EXTENSIONS` (`lib/site.ts`). Handoff Color Picker already has a page,
-`/apps/handoff-color-picker`, listed on `/apps`; its store link turns "Coming soon" into an "Add to Chrome" button.
+Three Manifest V3 extensions in the site's look: **Handoff Color Picker**, **Prompt Polish & Token Saver** (a WXT
+project with its own build) and **Character Counter** (hover any element to count it). They aren't part of the Next
+build. `extensions/README.md` covers loading them unpacked, zipping and publishing; each extension's own
+`README.md` has its store listing text. Once one is live, put its Chrome Web Store URL in `storeUrl` in
+`EXTENSIONS` (`lib/site.ts`): its page's "Coming soon" becomes an "Add to Chrome" button. Handoff Color Picker
+(`/apps/handoff-color-picker`) and Prompt Polish (`/apps/prompt-polish`) are live.
 
 ---
 

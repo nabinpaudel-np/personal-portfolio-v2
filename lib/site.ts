@@ -73,14 +73,14 @@ export const EXTENSIONS: {
     label: "Handoff Color Picker",
     description: "Pick any color on a web page with a zoomed loupe and copy it as HEX, RGB or HSL. Keeps your recent picks.",
     page: "/apps/handoff-color-picker",
-    storeUrl: "",
+    storeUrl: "https://chromewebstore.google.com/detail/handoff-color-picker/hpghilbloekpphbpmmbbckfjnfgkimof",
   },
   {
     slug: "prompt-polish",
     label: "Prompt Polish & Token Saver",
     description: "Turn rough prompts into clear, structured ones and trim filler from long ones, on ChatGPT, Claude, Gemini, Perplexity and DeepSeek.",
     page: "/apps/prompt-polish",
-    storeUrl: "",
+    storeUrl: "https://chromewebstore.google.com/detail/prompt-polish-token-saver/noljeeoohklfmgpjmnhonnakcobeanmn",
   },
   {
     slug: "character-counter",
